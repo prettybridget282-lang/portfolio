@@ -1,79 +1,63 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import { SiteNav } from "@/app/components/site-nav";
+import { ThemeToggle } from "@/app/components/theme-toggle";
 
 type NavItem = { label: string; href: string };
 
 /**
- * Two states, modelled on abatisamuel.pro.
+ * Her top header (Figma: light 172:1174, dark 172:1183). 76px tall: 24px
+ * above, 12px below, 64px at each side. Logo left, nav centred between logo
+ * and switch, switch right.
  *
- * At rest the links sit at the right gutter.
- * Once the page scrolls it collapses into a centred pill floating over the
- * content.
+ * Phones keep 16px gutters and swap the nav row for a Menu, since five
+ * 18px items don't fit across a phone.
  *
- * The <header> stays `sticky` rather than switching to `fixed` — sticky keeps
- * its space in the flow, so the page doesn't jump upward the moment the pill
- * appears. Only the inner container restyles.
- *
- * A case study page hides it altogether: there the only way out is "Back to
- * work", so the nav sitting above it was just confusing.
+ * A case study page hides it: there the only way out is "Back to work".
  */
 export function SiteHeader({ nav }: { nav: NavItem[] }) {
-  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   if (pathname.startsWith("/work/")) return null;
 
   return (
-    <header className="sticky top-0 z-50">
-      <div
-        className={
-          scrolled
-            ? // 28px above the pill, after fangming.li. py-1 rather than py-3
-              // because the nav items are now 44px tall themselves; the pill
-              // stays about the height it was.
-              "mx-auto mt-7 flex w-fit items-center gap-6 rounded-full bg-paper-raised px-5 py-1 shadow-sm transition-all duration-300"
-            : // 28px above and below the resting nav, after fangming.li.
-              "mx-auto flex max-w-6xl items-center justify-end gap-8 px-6 py-7 transition-all duration-300"
-        }
-      >
+    <header className="bg-surface-header font-dm">
+      <div className="flex h-[76px] items-center justify-between gap-2.5 px-4 pb-3 pt-6 lg:px-16">
+        {/* "Bree" and the full stop at 40px, the heart at 12px, all on a
+            32px line: her logo component (logo=light / logo=dark). */}
+        <Link href="/" className="font-logo text-[40px] leading-8 text-fg" aria-label="Bree, home">
+          Bree <span className="text-xs">💙</span>.
+        </Link>
+
         <SiteNav items={nav} />
 
-        <div className="flex items-center gap-5 sm:hidden">
-          <details className="relative">
-            <summary className="cursor-pointer list-none text-sm text-ink-soft">
+        <div className="flex items-center gap-1 sm:contents">
+          <ThemeToggle />
+
+          <details className="relative sm:hidden">
+            <summary className="cursor-pointer list-none px-2 py-2.5 text-lg leading-[22px] tracking-[-1px] text-fg">
               Menu
             </summary>
-            <div className="absolute right-0 mt-3 flex w-40 flex-col gap-3 rounded-lg border border-rule bg-paper-raised p-4 shadow-lg">
-              {nav.map((item) => (
-                <a
-                  key={item.href}
-                  // Section links go via the home page, so they also work
-                  // from /about and the project pages. #contact is the
-                  // footer, which every page has.
-                  href={
-                    item.href.startsWith("#") && item.href !== "#contact"
-                      ? `/${item.href}`
-                      : item.href
-                  }
-                  /* Files and off-site links only — internal routes stay in
-                     the same tab. */
-                  target={item.href.startsWith("http") || item.href.endsWith(".pdf") ? "_blank" : undefined}
-                  rel={item.href.startsWith("http") || item.href.endsWith(".pdf") ? "noreferrer" : undefined}
-                  className="text-sm"
-                >
-                  {item.label}
-                </a>
-              ))}
+            <div className="absolute right-0 z-50 mt-3 flex w-44 flex-col gap-4 rounded-2xl bg-track p-4">
+              {nav.map((item) => {
+                const away = item.href.startsWith("http") || item.href.endsWith(".pdf");
+                return (
+                  <a
+                    key={item.href}
+                    // Section links go via the home page, so they also work
+                    // from /about. #contact is the footer, on every page.
+                    href={
+                      item.href.startsWith("#") && item.href !== "#contact" ? `/${item.href}` : item.href
+                    }
+                    target={away ? "_blank" : undefined}
+                    rel={away ? "noreferrer" : undefined}
+                    className="text-lg leading-[22px] tracking-[-1px] text-fg-muted"
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
             </div>
           </details>
         </div>

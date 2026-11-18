@@ -13,7 +13,7 @@ type NavItem = { label: string; href: string };
  * globals.css), so the row doesn't shift as the bold moves between items.
  */
 export function SiteNav({ items }: { items: NavItem[] }) {
-  const [currentId, setCurrentId] = useState<string | null>(null);
+  const [currentId, setCurrentId] = useState<string | null>("top");
   const pathname = usePathname();
   const onHome = pathname === "/";
 
@@ -44,7 +44,7 @@ export function SiteNav({ items }: { items: NavItem[] }) {
 
     // Back at the very top, no section is current.
     const onScroll = () => {
-      if (window.scrollY < 80) setCurrentId(null);
+      if (window.scrollY < 80) setCurrentId("top");
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -58,7 +58,7 @@ export function SiteNav({ items }: { items: NavItem[] }) {
   return (
     // After fangming.li: 12px between items, and each item carries 14px of
     // side padding, so the visible gap from one word to the next is 40px.
-    <nav className="hidden gap-3 sm:flex">
+    <nav className="hidden gap-8 sm:flex">
       {items.map((item) => {
         const isHash = item.href.startsWith("#");
         // Only files and off-site links get a new tab. Internal routes like
@@ -90,11 +90,11 @@ export function SiteNav({ items }: { items: NavItem[] }) {
             onClick={() => {
               if (isHash && onHome) setCurrentId(item.href.slice(1));
             }}
-            // 16px Inter in full ink; spacing after fangming.li. Height comes
+            // Her nav: DM Sans 18/22, -1px; the current item bold in blue. Height comes
             // from line-height rather than flex: flex would turn .nav-link's
             // width-reserving ::before into a visible flex item.
-            className={`nav-link px-[14px] text-base leading-[44px] text-ink transition-colors hover:text-accent ${
-              isCurrent ? "font-semibold" : ""
+            className={`nav-link text-lg leading-[22px] tracking-[-1px] ${
+              isCurrent ? "font-bold text-nav-current" : "text-fg-muted"
             }`}
           >
             {item.label}

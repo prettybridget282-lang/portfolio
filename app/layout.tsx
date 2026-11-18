@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Caveat, Inter } from "next/font/google";
+import { Babylonica, Caveat, DM_Sans, Inter } from "next/font/google";
 import { SiteFooter } from "@/app/components/site-footer";
 import { SiteHeader } from "@/app/components/site-header";
 import { ToolTrail } from "@/app/components/tool-trail";
@@ -12,6 +12,23 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
 });
+
+// v2 type, from her Figma: DM Sans for everything in the header and hero,
+// Babylonica for the "Bree" logo.
+const dmSans = DM_Sans({
+  variable: "--font-dm",
+  subsets: ["latin"],
+});
+
+const logo = Babylonica({
+  variable: "--font-logo",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+// Light or dark before the first paint: her saved choice if she made one,
+// otherwise whatever the visitor's device is set to.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t}catch(e){}})()`;
 
 // The handwritten asides, like the note beside the work heading — after the
 // scribbled notes on sanikasuryawanshi.vercel.app.
@@ -43,8 +60,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${hand.variable} ${hero.variable} h-full antialiased`}
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${inter.variable} ${dmSans.variable} ${logo.variable} ${hand.variable} ${hero.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       {/* Header and footer live here so every route shares them. */}
       <body className="min-h-full flex flex-col">
         {/*

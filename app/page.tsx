@@ -1,10 +1,9 @@
-import { AudienceSwitcher } from "@/app/components/audience-switcher";
+import { Hero } from "@/app/components/hero";
 import { Reveal } from "@/app/components/reveal";
 import { WorkCard } from "@/app/components/work-card";
 import {
   caseStudies,
   processSteps,
-  site,
   testimonials,
 } from "@/lib/content";
 
@@ -24,59 +23,9 @@ export default function Home() {
 
   return (
     <>
-      <main id="top" className="mx-auto w-full max-w-6xl flex-1 px-6">
-        {/*
-          Hero: the statement, what backs it up, and where to go next —
-          left-aligned like the rest of the page. Tall enough that the
-          first screen holds the hero alone: the viewport less the header,
-          which is 76px on phones (just the Menu) and 100px once the nav row
-          shows. Each part fades up on load, 80ms after the one before.
-        */}
-        <section className="flex min-h-[calc(100svh-76px)] flex-col items-start pb-[60px] pt-0 sm:min-h-[calc(100svh-100px)] sm:pt-[48px]">
-          {/* Availability tag above the statement, after rueuxdesign.vzy.io:
-              a small quiet label with a glowing green dot, no link. */}
-          <p
-            className="hero-in mb-5 inline-flex items-center gap-2 rounded-full bg-paper-raised px-3 py-1 text-sm text-ink-soft"
-            style={{ animationDelay: "0ms" }}
-          >
-            <span
-              aria-hidden="true"
-              className="glow-dot size-2 shrink-0 rounded-full bg-ok"
-            />
-            {site.availabilityLabel}
-          </p>
-          {/* Her spec at 64/62, nudged up a step to 72/70. -1px letter
-              spacing, in an 889px column. Phones are at 44px, where 889px
-              can't apply. */}
-          <h1
-            className="hero-in max-w-[20em] font-hero text-[44px] font-medium leading-[52px] tracking-[-1px] text-ink sm:max-w-[889px] sm:text-[72px] sm:leading-[74px]"
-            style={{ animationDelay: "0ms" }}
-          >
-            {/* In an 889px column the line would run on to "figure", so the
-                break after "people" is set here. Phones wrap on their own. */}
-            {site.tagline.split(" people ")[0]} people
-            <br className="hidden sm:block" />{" "}
-            {site.tagline.split(" people ")[1]}
-          </h1>
+      <Hero />
 
-          {/* Her audience tabs, back in the hero: one pitch per visitor, with
-              "For anyone" carrying it for everyone who never clicks. */}
-          <div className="hero-in" style={{ animationDelay: "80ms" }}>
-            <AudienceSwitcher />
-          </div>
-
-          {/* Scroll cue, anchored to the bottom of the screen (mt-auto) so
-              the empty space reads as deliberate. A link, not plain text,
-              since a cue you can't tap is a tease on a touch screen. */}
-          <a
-            href="#work"
-            className="hero-in mt-auto inline-flex items-center gap-2 pt-8 sm:pt-16 text-sm font-semibold text-ink underline underline-offset-4 transition-colors hover:text-accent"
-            style={{ animationDelay: "160ms" }}
-          >
-            Scroll
-            <span aria-hidden="true">↓</span>
-          </a>
-        </section>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-6">
 
         {/* Work */}
         <section id="work" className="scroll-mt-24 py-[60px]">

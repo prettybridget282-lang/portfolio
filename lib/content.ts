@@ -23,14 +23,36 @@ export const site = {
 // route, so it's matched by pathname instead.
 export const nav = [
   { label: "Home", href: "#top" },
-  { label: "Me", href: "/about" },
   { label: "Work", href: "#work" },
+  { label: "Me", href: "/about" },
   {
     label: "Resume",
     href: "https://drive.google.com/file/d/1u2-UciLIhvDlSoKpRsmBM2ByPp_9OsHS/view?usp=drive_link",
   },
   { label: "Contact", href: "#contact" },
 ]
+
+// Hero (Figma: Approved screens, light 131:240 / 134:775 / 134:823 / 134:869).
+// One headline per tab, in her words. The first tab shows on load.
+export const heroTabs = [
+  { id: "non-techie", label: "Non-techie", headline: "I design apps you love and come back to." },
+  { id: "founder", label: "Founder", headline: "I design apps that help your business grow." },
+  { id: "recruiter", label: "Recruiter", headline: "I design products that solve user problems." },
+  { id: "developer", label: "Developer", headline: "I communicate clearly for smooth handoffs." },
+]
+
+// The five cursor tags around the hero headline. x/y are her Figma positions
+// in the 1440-wide frame; the page places them relative to the centre line so
+// they keep hugging the headline on any wide screen. `corner` is the one
+// square corner, the one the arrow points out of.
+export const heroTags = [
+  { label: "Human-first designer", color: "#ef8725", x: 216, y: 143, corner: "br", arrow: { x: 401, y: 177, d: "M18 18L2 12L9.5 9.5L12 2L18 18Z" } },
+  { label: "AI-assisted designer", color: "#6e0ccf", x: 1039, y: 136, corner: "bl", arrow: { x: 1025, y: 170, d: "M2 18L18 12L10.5 9.5L8 2L2 18Z" } },
+  { label: "UI designer", color: "#08c14f", x: 320, y: 376, corner: "tr", arrow: { x: 429, y: 362, d: "M18 2L2 8L9.5 10.5L12 18L18 2Z" } },
+  { label: "AI-assisted builder", color: "#190ccf", x: 1047, y: 351, corner: "tl", arrow: { x: 1033, y: 337, d: "M2 2L18 8L10.5 10.5L8 18L2 2Z" } },
+  { label: "UX researcher", color: "#cf0ccf", x: 739, y: 409, corner: "tl", arrow: { x: 725, y: 397, d: "M2 2L18 8L10.5 10.5L8 18L2 2Z" } },
+] as const
+
 
 // Named fields rather than an indexed array — the sections on /about read
 // from these directly, so reordering copy can't silently move a paragraph

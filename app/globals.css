@@ -19,6 +19,44 @@
   --ok-tint: #10231d;
 }
 
+/*
+  v2 colours: her Figma colour styles, by name. The header and hero use
+  these; sections not rebuilt yet still use the old dark tokens above.
+*/
+:root,
+[data-theme="light"] {
+  --surface: #fbfbfc; /* white */
+  --surface-header: #f3f3f5; /* neutrals/100 */
+  --fg: #101011; /* neutrals/900 */
+  --fg-muted: #353436; /* neutrals/800 */
+  --track: #f3f3f5; /* neutrals/100 */
+  --primary: #2849f2; /* Primary/800 */
+  --nav-current: #002afd; /* Primary/900 */
+  --on-primary: #f3f3f5; /* neutrals/100 */
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #101011; /* neutrals/900 */
+  --surface-header: #101011; /* neutrals/900 */
+  --fg: #f3f3f5; /* neutrals/100 */
+  --fg-muted: #aaaaae; /* neutrals/300 */
+  --track: #353436; /* neutrals/800 */
+  --primary: #2849f2; /* Primary/800 */
+  --nav-current: #2849f2; /* Primary/800 */
+  --on-primary: #f3f3f5; /* neutrals/100 */
+}
+
+/* The theme switch shows the mode you're in: sun in light, moon in dark. */
+[data-theme="dark"] .icon-sun,
+:root:not([data-theme="dark"]) .icon-moon {
+  display: none;
+}
+
 @theme inline {
   --color-paper: var(--paper);
   --color-paper-raised: var(--paper-raised);
@@ -32,6 +70,16 @@
   --font-sans: var(--font-inter);
   --font-hand: var(--font-hand);
   --font-hero: var(--font-hero);
+  --font-dm: var(--font-dm);
+  --font-logo: var(--font-logo);
+  --color-surface: var(--surface);
+  --color-surface-header: var(--surface-header);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-track: var(--track);
+  --color-primary: var(--primary);
+  --color-nav-current: var(--nav-current);
+  --color-on-primary: var(--on-primary);
 }
 
 /*
@@ -178,7 +226,7 @@
   height: 0;
   overflow: hidden;
   visibility: hidden;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* Black behind the page panel: it shows at the panel's rounded bottom corners
