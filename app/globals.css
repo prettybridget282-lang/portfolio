@@ -26,7 +26,7 @@
 :root,
 [data-theme="light"] {
   --surface: #fbfbfc; /* white */
-  --surface-header: #f3f3f5; /* neutrals/100 */
+  --surface-header: #fbfbfc; /* white, her 18 Nov update */
   --fg: #101011; /* neutrals/900 */
   --fg-muted: #353436; /* neutrals/800 */
   --track: #353436; /* neutrals/800, her 18 Nov update */
