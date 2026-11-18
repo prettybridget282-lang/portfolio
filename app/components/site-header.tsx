@@ -39,7 +39,7 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
             <summary className="cursor-pointer list-none px-2 py-2.5 text-lg leading-[22px] tracking-[-1px] text-fg">
               Menu
             </summary>
-            <div className="absolute right-0 z-50 mt-3 flex w-44 flex-col gap-4 rounded-2xl bg-track p-4">
+            <div className="absolute right-0 z-50 mt-3 flex w-44 flex-col gap-4 rounded-2xl bg-surface-header p-4 shadow-lg ring-1 ring-fg/10">
               {nav.map((item) => {
                 const away = item.href.startsWith("http") || item.href.endsWith(".pdf");
                 return (

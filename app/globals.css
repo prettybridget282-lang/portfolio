@@ -29,7 +29,8 @@
   --surface-header: #f3f3f5; /* neutrals/100 */
   --fg: #101011; /* neutrals/900 */
   --fg-muted: #353436; /* neutrals/800 */
-  --track: #f3f3f5; /* neutrals/100 */
+  --track: #353436; /* neutrals/800, her 18 Nov update */
+  --tab-muted: #aaaaae; /* neutrals/300 */
   --primary: #2849f2; /* Primary/800 */
   --nav-current: #002afd; /* Primary/900 */
   --on-primary: #f3f3f5; /* neutrals/100 */
@@ -46,6 +47,7 @@
   --fg: #f3f3f5; /* neutrals/100 */
   --fg-muted: #aaaaae; /* neutrals/300 */
   --track: #353436; /* neutrals/800 */
+  --tab-muted: #aaaaae; /* neutrals/300 */
   --primary: #2849f2; /* Primary/800 */
   --nav-current: #2849f2; /* Primary/800 */
   --on-primary: #f3f3f5; /* neutrals/100 */
@@ -77,6 +79,7 @@
   --color-fg: var(--fg);
   --color-fg-muted: var(--fg-muted);
   --color-track: var(--track);
+  --color-tab-muted: var(--tab-muted);
   --color-primary: var(--primary);
   --color-nav-current: var(--nav-current);
   --color-on-primary: var(--on-primary);
