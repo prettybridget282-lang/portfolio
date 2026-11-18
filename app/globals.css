@@ -254,3 +254,25 @@ body {
 
 
 
+
+/*
+  Opening screen (components/intro.tsx). Gone once this tab has entered;
+  while it shows, the page behind it does not scroll.
+*/
+html[data-entered] #intro {
+  display: none;
+}
+
+html:not([data-entered]):has(#intro) {
+  overflow: hidden;
+}
+
+.intro-art {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+@media (orientation: portrait) {
+  .intro-art {
+    mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  }
+}

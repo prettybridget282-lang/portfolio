@@ -28,7 +28,7 @@ const logo = Babylonica({
 
 // Light or dark before the first paint: her saved choice if she made one,
 // otherwise whatever the visitor's device is set to.
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t}catch(e){}})()`;
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t}catch(e){}try{if(sessionStorage.getItem("entered"))document.documentElement.setAttribute("data-entered","")}catch(e){}})()`;
 
 // The handwritten asides, like the note beside the work heading — after the
 // scribbled notes on sanikasuryawanshi.vercel.app.

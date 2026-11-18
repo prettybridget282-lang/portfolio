@@ -1,4 +1,5 @@
 import { Hero } from "@/app/components/hero";
+import { Intro } from "@/app/components/intro";
 import { Reveal } from "@/app/components/reveal";
 import { WorkCard } from "@/app/components/work-card";
 import {
@@ -23,6 +24,8 @@ export default function Home() {
 
   return (
     <>
+      <Intro />
+      
       <Hero />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-6">
