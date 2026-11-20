@@ -21,38 +21,103 @@ export const site = {
 
 // Header nav. Hash links scroll within the home page; "/about" is its own
 // route, so it's matched by pathname instead.
+// Her nav component ("nav items", Approved screens 585:1189): Work, Me,
+// Contact. The logo takes you home. Hash links scroll within the home page;
+// "/about" is its own route, so it's matched by pathname instead.
 export const nav = [
-  { label: "Home", href: "#top" },
   { label: "Work", href: "#work" },
   { label: "Me", href: "/about" },
-  {
-    label: "Resume",
-    href: "https://drive.google.com/file/d/1u2-UciLIhvDlSoKpRsmBM2ByPp_9OsHS/view?usp=drive_link",
-  },
   { label: "Contact", href: "#contact" },
 ]
 
-// Hero (Figma: Approved screens, light 131:240 / 134:775 / 134:823 / 134:869;
-// the 990px-tall layout is from her 18 Nov update of 131:240).
-// One headline per tab, in her words. The first tab shows on load.
-export const heroTabs = [
-  { id: "non-techie", label: "Non-techie", headline: "I design apps you love and come back to." },
-  { id: "founder", label: "Founder", headline: "I design apps that help your business grow." },
-  { id: "recruiter", label: "Recruiter", headline: "I design products that solve user problems." },
-  { id: "developer", label: "Developer", headline: "I communicate clearly for smooth handoffs." },
-]
+// Hero (Figma: Approved screens, "hero section/refined" 585:1265 inside her
+// home page frame 585:1309, 20 Nov). One headline, no tabs.
+export const heroHeadline = "I design apps you love and come back to."
 
-// The five cursor tags around the hero headline. x/y are her Figma positions
-// in the 1440 x 990 frame; the page places them relative to the centre line so
-// they keep hugging the headline on any wide screen. `corner` is the one
+// The four cursor tags around the hero headline. x/y are her Figma positions
+// in the 1440 x 733 hero; the page places them relative to the hero's middle
+// so they keep hugging the headline on any wide screen. `corner` is the one
 // square corner, the one the arrow points out of.
 export const heroTags = [
-  { label: "Human-first designer", color: "#ef8725", x: 216, y: 350, corner: "br", arrow: { x: 401, y: 384, d: "M18 18L2 12L9.5 9.5L12 2L18 18Z" } },
-  { label: "AI-assisted designer", color: "#6e0ccf", x: 1039, y: 343, corner: "bl", arrow: { x: 1025, y: 377, d: "M2 18L18 12L10.5 9.5L8 2L2 18Z" } },
-  { label: "UI designer", color: "#08c14f", x: 320, y: 583, corner: "tr", arrow: { x: 429, y: 569, d: "M18 2L2 8L9.5 10.5L12 18L18 2Z" } },
-  { label: "AI-assisted builder", color: "#190ccf", x: 1047, y: 558, corner: "tl", arrow: { x: 1033, y: 544, d: "M2 2L18 8L10.5 10.5L8 18L2 2Z" } },
-  { label: "UX researcher", color: "#cf0ccf", x: 739, y: 616, corner: "tl", arrow: { x: 725, y: 604, d: "M2 2L18 8L10.5 10.5L8 18L2 2Z" } },
+  { label: "UX researcher", color: "#cf0ccf", x: 1134, y: 372, corner: "tl", arrow: { x: 1120, y: 358, d: "M2 2L18 8L10.5 10.5L8 18L2 2Z" } },
+  { label: "Human-first designer", color: "#ef8725", x: 833, y: 450, corner: "tl", arrow: { x: 819, y: 436, d: "M2 2L18 8L10.5 10.5L8 18L2 2Z" } },
+  { label: "UI designer", color: "#08c14f", x: 169, y: 379, corner: "tr", arrow: { x: 278, y: 365, d: "M18 2L2 8L9.5 10.5L12 18L18 2Z" } },
+  { label: "AI-assisted builder", color: "#190ccf", x: 381, y: 458, corner: "tr", arrow: { x: 547, y: 442, d: "M18 2L2 8L9.5 10.5L12 18L18 2Z" } },
 ] as const
+
+// "Some of my work" (Figma: the "my work" frame 587:1495 inside 585:1309).
+// In her order. Each project's slides are exported from her Figma at 2x into
+// public/work. `kind` drives the filter pills (Mobile apps / Web app).
+// `buttonAlign` is where her "Read more" sits under the description.
+export type Showcase = {
+  slug: string
+  title: string
+  tag: string
+  kind: "mobile" | "web"
+  description?: string
+  buttonAlign: "start" | "end"
+  slides: { src: string; alt: string }[]
+}
+
+export const showcase: Showcase[] = [
+  {
+    slug: "move-naija",
+    title: "Move Naija",
+    tag: "Public Ride Hailing app",
+    kind: "mobile",
+    description:
+      "A shared-ride app for Nigerians that connects riders to danfos, minibuses, and taxis. Riders can see available seats and name their price.",
+    buttonAlign: "end",
+    slides: [
+      { src: "/work/move-naija-1.webp", alt: "Three Move Naija promo cards: Find a ride near you; Name your fare, pick your driver; Share the ride, split the fare." },
+      { src: "/work/move-naija-2.webp", alt: "A hand holding a phone showing the Move Naija splash screen." },
+      { src: "/work/move-naija-3.webp", alt: "A hand holding a phone showing the Move Naija walkthrough: Share rides. Split fares." },
+      { src: "/work/move-naija-4.webp", alt: "A hand holding a phone showing the Move Naija home screen and map." },
+      { src: "/work/move-naija-5.webp", alt: "Two hands holding a phone showing driver offers in Move Naija." },
+    ],
+  },
+  {
+    slug: "brees-footwear",
+    title: "Bree’s Footwear",
+    tag: "Shopify website",
+    kind: "web",
+    description:
+      "An online shoe store for Lagos that sells only flats. Shoppers can shop by style, choose a colour and size, and order through Shopify checkout.",
+    buttonAlign: "end",
+    slides: [
+      { src: "/work/brees-footwear-1.webp", alt: "The Bree's Footwear product page for the Ada Cross Slide, on a laptop." },
+    ],
+  },
+  {
+    slug: "tapah",
+    title: "Tapah",
+    tag: "Manifestation app",
+    kind: "web",
+    description:
+      "Tapah is a manifestation app where you write what you're calling into your life, in words, voice notes, photos and stickers, and keep it safe in your account.",
+    buttonAlign: "start",
+    slides: [
+      { src: "/work/tapah-1.webp", alt: "The Tapah logo over a night sky." },
+      { src: "/work/tapah-2.webp", alt: "Tapah on a desktop monitor: What are you calling into your life?" },
+      { src: "/work/tapah-3.webp", alt: "Tapah open on a laptop resting on a purple chair." },
+      { src: "/work/tapah-4.webp", alt: "Tapah open on a phone." },
+      { src: "/work/tapah-5.webp", alt: "Tapah's writing screen on a monitor, in dark mode." },
+    ],
+  },
+  {
+    slug: "doctor-appointment",
+    title: "Medi-Guard",
+    // As in her Figma (587:1776). Likely meant to be a healthcare label.
+    tag: "Manifestation app",
+    kind: "mobile",
+    buttonAlign: "start",
+    slides: [
+      { src: "/work/medi-guard-1.webp", alt: "Medi-Guard promo: Your healthcare simplified, with three phone screens." },
+      { src: "/work/medi-guard-2.webp", alt: "Three Medi-Guard screens: home, a list of doctors, and a chat." },
+      { src: "/work/medi-guard-3.webp", alt: "Three Medi-Guard screens: account security, the AI assistant, and a payment confirmation." },
+    ],
+  },
+]
 
 
 // Named fields rather than an indexed array — the sections on /about read

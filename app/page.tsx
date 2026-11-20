@@ -1,9 +1,7 @@
 import { Hero } from "@/app/components/hero";
 import { Intro } from "@/app/components/intro";
-import { Reveal } from "@/app/components/reveal";
-import { WorkCard } from "@/app/components/work-card";
+import { WorkShowcase } from "@/app/components/work-showcase";
 import {
-  caseStudies,
   processSteps,
   testimonials,
 } from "@/lib/content";
@@ -20,35 +18,15 @@ function SectionLabel({ index, title }: { index: string; title: string }) {
 }
 
 export default function Home() {
-  const work = [...caseStudies].sort((a, b) => Number(b.year) - Number(a.year));
-
   return (
     <>
       <Intro />
       
       <Hero />
 
+      <WorkShowcase />
+
       <main className="mx-auto w-full max-w-6xl flex-1 px-6">
-
-        {/* Work */}
-        <section id="work" className="scroll-mt-24 py-[60px]">
-          <h2 className="mb-10 font-hero text-[32px] font-bold leading-tight tracking-[-0.02em] text-ink sm:text-[40px]">
-            Projects I&apos;ve worked on
-          </h2>
-
-          {/*
-            Cards after vladshumov.com/products. items-stretch so every card in
-            a row is the same height; each arrives on scroll a beat after the
-            one before it.
-          */}
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {work.map((c, i) => (
-              <Reveal key={c.slug} delay={(i % 3) * 90} className="h-full">
-                <WorkCard study={c} />
-              </Reveal>
-            ))}
-          </div>
-        </section>
 
         {/*
           Process. Structured like the reference at abatisamuel.pro — numbered

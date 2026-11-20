@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect } from "react";
+import { toggleSound, useSoundOn } from "@/app/components/sound-store";
 import { toggleTheme } from "@/app/components/theme-toggle";
 
 /*
@@ -35,36 +36,6 @@ function enter() {
   }
   document.documentElement.setAttribute("data-entered", "");
   window.scrollTo(0, 0);
-}
-
-/*
-  The Sound switch remembers its setting. On by default, as in her frames.
-  Nothing plays yet: there is no sound file. When there is one, read
-  useSoundOn() wherever it plays.
-*/
-const SOUND_KEY = "sound";
-const soundListeners = new Set<() => void>();
-function readSoundOn() {
-  try {
-    return localStorage.getItem(SOUND_KEY) !== "off";
-  } catch {
-    return true;
-  }
-}
-function subscribeSound(onChange: () => void) {
-  soundListeners.add(onChange);
-  return () => soundListeners.delete(onChange);
-}
-export function useSoundOn() {
-  return useSyncExternalStore(subscribeSound, readSoundOn, () => true);
-}
-function toggleSound() {
-  try {
-    localStorage.setItem(SOUND_KEY, readSoundOn() ? "off" : "on");
-  } catch {
-    // Storage blocked: the switch can't remember, so it stays as it is.
-  }
-  soundListeners.forEach((l) => l());
 }
 
 export function Intro() {
