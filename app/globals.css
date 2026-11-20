@@ -34,6 +34,12 @@
   --primary: #2849f2; /* Primary/800 */
   --nav-current: #002afd; /* Primary/900 */
   --on-primary: #f3f3f5; /* neutrals/100 */
+  /* Opening screen, "intro page light" 581:457 */
+  --intro-bg: #f5f5f5; /* edge average of her light image */
+  --intro-fg: #353436; /* neutrals/800 */
+  --intro-muted: #59595a; /* neutrals/700 */
+  --intro-control: #353436; /* neutrals/800, the Sound switch */
+  --intro-icon: #101011; /* neutrals/900, the sun */
 }
 
 [data-theme="light"] {
@@ -51,6 +57,12 @@
   --primary: #2849f2; /* Primary/800 */
   --nav-current: #2849f2; /* Primary/800 */
   --on-primary: #f3f3f5; /* neutrals/100 */
+  /* Opening screen, "intro page" 581:450 */
+  --intro-bg: #0d0d0d; /* edge average of her dark image */
+  --intro-fg: #f3f3f5; /* neutrals/100 */
+  --intro-muted: #aaaaae; /* neutrals/300 */
+  --intro-control: #bdbcc0; /* neutrals/200, the Sound switch */
+  --intro-icon: #f3f3f5; /* neutrals/100, the moon */
 }
 
 /* The theme switch shows the mode you're in: sun in light, moon in dark. */
@@ -83,6 +95,11 @@
   --color-primary: var(--primary);
   --color-nav-current: var(--nav-current);
   --color-on-primary: var(--on-primary);
+  --color-intro-bg: var(--intro-bg);
+  --color-intro-fg: var(--intro-fg);
+  --color-intro-muted: var(--intro-muted);
+  --color-intro-control: var(--intro-control);
+  --color-intro-icon: var(--intro-icon);
 }
 
 /*
@@ -265,6 +282,12 @@ html[data-entered] #intro {
 
 html:not([data-entered]):has(#intro) {
   overflow: hidden;
+}
+
+/* Her dark picture in dark mode, the light one in light mode. */
+[data-theme="dark"] .intro-light,
+:root:not([data-theme="dark"]) .intro-dark {
+  display: none;
 }
 
 .intro-art {

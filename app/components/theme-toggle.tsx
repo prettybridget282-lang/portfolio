@@ -11,6 +11,23 @@ function subscribe(onChange: () => void) {
 }
 const isDark = () => document.documentElement.dataset.theme === "dark";
 
+/** True while the page is in dark mode. Shared by the header switch and the opening screen. */
+export function useIsDark() {
+  return useSyncExternalStore(subscribe, isDark, () => false);
+}
+
+/** Flips light/dark and remembers the choice. */
+export function toggleTheme() {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  document.documentElement.style.colorScheme = next;
+  try {
+    localStorage.setItem("theme", next);
+  } catch {
+    // Private windows can refuse storage; the switch still works for this visit.
+  }
+}
+
 /**
  * Her day/night switch (Figma "time=day" / "time=night", 172:1182 / 172:1191).
  * The icon shows the mode you're IN: sun in light, moon in dark.
@@ -20,23 +37,12 @@ const isDark = () => document.documentElement.dataset.theme === "dark";
  * first paint, so the right icon shows with no flash.
  */
 export function ThemeToggle() {
-  const dark = useSyncExternalStore(subscribe, isDark, () => false);
-
-  function toggle() {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    document.documentElement.style.colorScheme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // Private windows can refuse storage; the switch still works for this visit.
-    }
-  }
+  const dark = useIsDark();
 
   return (
     <button
       type="button"
-      onClick={toggle}
+      onClick={toggleTheme}
       aria-label="Dark mode"
       aria-pressed={dark}
       className="grid size-10 shrink-0 cursor-pointer place-items-center"
