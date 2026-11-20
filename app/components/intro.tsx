@@ -145,15 +145,16 @@ export function Intro() {
         </svg>
       </button>
 
-      {/* Top right: Sound switch (her component 575:378, state=on / state=off).
-          Her frames put it 64px from the top and 43px from the right. */}
+      {/* Top right: Sound switch (her component 575:378, state=on / state=off):
+          "Sound On:" / "Sound Off:", 6px before the icon. Her frames put it
+          64px from the top and 38px from the right. */}
       <button
         type="button"
         onClick={toggleSound}
         aria-pressed={soundOn}
-        className="absolute right-4 top-4 flex cursor-pointer items-center gap-1 text-base leading-[22px] tracking-[-1px] text-intro-control sm:right-[43px] sm:top-16"
+        className="absolute right-4 top-4 flex cursor-pointer items-center gap-1.5 text-base leading-[22px] tracking-[-1px] text-intro-control sm:right-[38px] sm:top-16"
       >
-        {soundOn ? "Sound On" : "Sound Off"}
+        {soundOn ? "Sound On:" : "Sound Off:"}
         {soundOn ? (
           <svg width="24" height="24" viewBox="70 0 24 24" fill="none" aria-hidden="true">
             <path
