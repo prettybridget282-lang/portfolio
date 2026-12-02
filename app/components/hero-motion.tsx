@@ -97,17 +97,100 @@ export function HeroMotion() {
     };
 
     const ins = (sel: string) => Array.from(hero.querySelectorAll<HTMLElement>(sel));
+    const cleanups: (() => void)[] = [];
+
+    // ---- the grid: whole cells that fill the hero exactly, and a hover trail ----
+    const grid = hero.querySelector<HTMLElement>("[data-hp-grid]");
+    let cellW = 0;
+    let cellH = 0;
+    const measure = () => {
+      if (!grid) return;
+      const target = window.innerWidth < 1024 ? 45 : 60;
+      const w = grid.offsetWidth;
+      const h = grid.offsetHeight;
+      if (!w || !h) return;
+      cellW = w / Math.max(1, Math.round(w / target));
+      cellH = h / Math.max(1, Math.round(h / target));
+      grid.style.setProperty("--cell-w", `${cellW}px`);
+      grid.style.setProperty("--cell-h", `${cellH}px`);
+    };
+    measure();
+    let measureTimer = 0;
+    const onResize = () => {
+      clearTimeout(measureTimer);
+      measureTimer = window.setTimeout(measure, 200);
+    };
+    window.addEventListener("resize", onResize, { passive: true });
+    cleanups.push(() => window.removeEventListener("resize", onResize));
+
+    // 12 recycled highlight cells: each lights the cell under the mouse, then
+    // fades out over 600ms, so moving the mouse leaves a short trail.
+    if (grid && !reduce && window.matchMedia("(hover: hover)").matches) {
+      const pool = Array.from({ length: 12 }, () => {
+        const el = document.createElement("div");
+        el.className = "hp-lit";
+        grid.appendChild(el);
+        return { el, timer: 0 };
+      });
+      let next = 0;
+      let lastCell = "";
+      let px = 0;
+      let py = 0;
+      let pending = 0;
+      const light = (col: number, row: number) => {
+        const item = pool[next];
+        next = (next + 1) % pool.length;
+        clearTimeout(item.timer);
+        item.el.style.transition = "none";
+        item.el.classList.remove("is-lit");
+        item.el.style.transform = `translate(${col * cellW}px, ${row * cellH}px)`;
+        requestAnimationFrame(() => {
+          item.el.style.transition = "";
+          item.el.classList.add("is-lit");
+        });
+        item.timer = window.setTimeout(() => item.el.classList.remove("is-lit"), 600);
+      };
+      // The grid sits under the text and pieces, so listen on the whole hero.
+      const onMove = (e: MouseEvent) => {
+        px = e.clientX;
+        py = e.clientY;
+        if (pending) return;
+        pending = requestAnimationFrame(() => {
+          pending = 0;
+          if (!cellW || !cellH) return;
+          const r = grid.getBoundingClientRect();
+          const col = Math.floor((px - r.left) / cellW);
+          const row = Math.floor((py - r.top) / cellH);
+          const cell = `${col}:${row}`;
+          if (cell === lastCell) return;
+          lastCell = cell;
+          light(col, row);
+        });
+      };
+      const onLeave = () => (lastCell = "");
+      hero.addEventListener("mousemove", onMove, { passive: true });
+      hero.addEventListener("mouseleave", onLeave);
+      cleanups.push(() => {
+        hero.removeEventListener("mousemove", onMove);
+        hero.removeEventListener("mouseleave", onLeave);
+        pool.forEach((p) => {
+          clearTimeout(p.timer);
+          p.el.remove();
+        });
+      });
+    }
 
     function start() {
       if (hero!.dataset.hpStarted) return;
       hero!.dataset.hpStarted = "1";
 
       const grids = ins("[data-hp-grid]");
+      measure();
       const floats = ins("[data-hp-float]");
       const tags = ins("[data-hp-tag]");
 
       if (reduce) {
-        ins(".hp-in, .hp-tag").forEach((el) => el.classList.add("is-visible"));
+        ins(".hp-in, .hp-tag, .hp-grid").forEach((el) => el.classList.add("is-visible"));
         return;
       }
 
@@ -216,8 +299,6 @@ export function HeroMotion() {
       }
     }
 
-    const cleanups: (() => void)[] = [];
-
     // Start once the visitor is past the opening screen.
     const root = document.documentElement;
     if (root.hasAttribute("data-entered")) later(start, 150);
@@ -233,6 +314,7 @@ export function HeroMotion() {
       clearTimeout(typeTimer);
       if (raf) cancelAnimationFrame(raf);
       tasks.clear();
+      clearTimeout(measureTimer);
       cleanups.forEach((c) => c());
       delete hero.dataset.hpStarted;
     };

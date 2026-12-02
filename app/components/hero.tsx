@@ -9,9 +9,9 @@ import { heroEyebrow, heroName, heroStatement } from "@/lib/content";
   (her pick, 2 Dec: the entrance with wandering tags, plus floating, parallax
   and the typing code; no scroll lock, no dragging the name).
 
-  Every piece around her name is its own image, exported from her frames at
-  2x with real transparency, so each can move on its own:
-    - the faded square grid (fades in first),
+  The grid is drawn in CSS across the whole hero (her 2 Dec ask: spread like
+  the onlines grid). Every piece around her name is its own image, exported
+  from her frames at 2x with real transparency, so each can move on its own:
     - four panels: wireframe, notes window, code window, Move Naija phone,
     - four app tiles: VS Code, Figma, Notion, Claude,
     - six cursor tags.
@@ -66,13 +66,9 @@ export function Hero() {
       className="relative overflow-hidden bg-surface px-4 pb-28 pt-24 font-dm wide:h-[max(733px,calc(100svh-68px))] wide:p-0"
       style={{ "--text-top": `calc(50% + ${TEXT_TOP - MIDDLE}px)` } as React.CSSProperties}
     >
-      {/* Grid */}
-      <div aria-hidden="true" className="pointer-events-none absolute hidden wide:block" style={place(0, 0, 1440, 733)}>
-        <div className="hp-in size-full" data-hp-grid>
-          <Image src="/hero/grid-light.webp" alt="" fill unoptimized priority className="show-light" />
-          <Image src="/hero/grid-dark.webp" alt="" fill unoptimized priority className="show-dark" />
-        </div>
-      </div>
+      {/* Grid across the whole hero, as on onlines.com.ar: dotted lines, about
+          60px cells, and cells that light up under the mouse (hero-motion.tsx). */}
+      <div aria-hidden="true" data-hp-grid className="hp-grid pointer-events-none absolute inset-0" />
 
       {/* Panels and app tiles, behind the text */}
       {(["light", "dark"] as const).map((theme) => (
