@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Babylonica, Caveat, DM_Sans, Inter } from "next/font/google";
+import { Babylonica, Caveat, DM_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import { SiteFooter } from "@/app/components/site-footer";
 import { SiteHeader } from "@/app/components/site-header";
 import { ToolTrail } from "@/app/components/tool-trail";
@@ -18,6 +18,13 @@ const inter = Inter({
 const dmSans = DM_Sans({
   variable: "--font-dm",
   subsets: ["latin"],
+});
+
+// The code typing itself out in the hero's code window (her frame uses JetBrains Mono Bold).
+const code = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+  weight: "700",
 });
 
 const logo = Babylonica({
@@ -62,7 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       data-theme="light"
       suppressHydrationWarning
-      className={`${inter.variable} ${dmSans.variable} ${logo.variable} ${hand.variable} ${hero.variable} h-full antialiased`}
+      className={`${inter.variable} ${dmSans.variable} ${logo.variable} ${code.variable} ${hand.variable} ${hero.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

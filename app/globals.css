@@ -50,6 +50,7 @@
   --statement: #59595a; /* neutrals/700, the line under her name */
   --dock: #ffffff; /* the bottom-left dock panel */
   --dock-rule: #e0e0e3; /* its 1px edge */
+  --code: #aaaaae; /* neutrals/300, the code in the hero's code window */
 }
 
 [data-theme="light"] {
@@ -84,6 +85,7 @@
   --statement: #bdbcc0; /* neutrals/200 */
   --dock: #101011; /* neutrals/900 */
   --dock-rule: #353436; /* neutrals/800 */
+  --code: #59595a; /* neutrals/700 */
 }
 
 /* The theme switch shows the mode you're in: sun in light, moon in dark. */
@@ -134,6 +136,8 @@
   --color-statement: var(--statement);
   --color-dock: var(--dock);
   --color-dock-rule: var(--dock-rule);
+  --color-code: var(--code);
+  --font-code: var(--font-jetbrains);
 }
 
 /* Carousels scroll sideways without showing a scrollbar. */
@@ -342,5 +346,45 @@ html:not([data-entered]):has(#intro) {
 @media (orientation: portrait) {
   .intro-art {
     mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  }
+}
+
+/*
+  Hero entrance (components/hero-motion.tsx). Pieces start hidden and are
+  revealed one by one: the grid fades in, panels fade up, app tiles pop in,
+  tags fade in as they fly in. A tag dips slightly when it "clicks".
+*/
+.hp-in {
+  opacity: 0;
+  transition:
+    opacity 700ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 700ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.hp-in[data-kind="panel"] {
+  transform: translateY(16px);
+}
+.hp-in[data-kind="app"] {
+  transform: scale(0.6);
+}
+.hp-tag {
+  opacity: 0;
+  transition:
+    opacity 400ms ease,
+    transform 220ms ease;
+}
+.hp-in.is-visible,
+.hp-tag.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.hp-tag.is-visible.is-clicking {
+  transform: scale(0.92);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-in,
+  .hp-tag {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

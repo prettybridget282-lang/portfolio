@@ -1,30 +1,63 @@
 import type React from "react";
 import Image from "next/image";
+import { HeroMotion } from "@/app/components/hero-motion";
 import { heroEyebrow, heroName, heroStatement } from "@/lib/content";
 
 /*
   Her hero, from "Hero / light — clarity" (691:2740) and "Hero / dark — clarity"
-  (691:3697) on the Design page, 2 Dec.
+  (691:3697) on the Design page, 2 Dec, moving like the hero on onlines.com.ar
+  (her pick, 2 Dec: the entrance with wandering tags, plus floating, parallax
+  and the typing code; no scroll lock, no dragging the name).
 
-  Two layers:
-    1. the artwork — her faded square grid plus the collage around the name
-       (tool tiles, wireframes, the Move Naija phone, the code window and the
-       six cursor tags) — exported from each frame at 2x, text left out. The
-       collage runs past the frame's sides (the wireframe on the left, the
-       phone on the right), so the export does too, on her background colour;
-    2. the real text and the View my work button.
+  Every piece around her name is its own image, exported from her frames at
+  2x with real transparency, so each can move on its own:
+    - the faded square grid (fades in first),
+    - four panels: wireframe, notes window, code window, Move Naija phone,
+    - four app tiles: VS Code, Figma, Notion, Claude,
+    - six cursor tags.
+  hero-motion.tsx runs the movement. The code window's code is real text, so
+  it can type itself out.
 
   Her hero is 1440 x 733 below the 68px header. As before, it fills the screen
   (never shorter than 733px) and everything is placed from its middle, so on a
-  frame-sized screen it is her frame exactly and on any other it stays centred.
-  Below 1180px wide the artwork would crowd the name, so it's left out there.
+  frame-sized screen it is her frame exactly. Below 1180px wide the pieces
+  would crowd the name, so they're left out there.
 */
 const W = 1440;
 const MIDDLE = 366.5; // half of 733
-
-// Where the artwork sits in her 1440 x 733 hero, and where the text block starts.
-const ART = { x: -79, y: 0, w: 1599, h: 813 };
 const TEXT_TOP = 224; // her "Positioning — design and build"
+
+type Kind = "panel" | "app" | "tag";
+// x, y, w, h: where each image sits in her 1440 x 733 hero (from the Figma
+// bounds). `dark` holds the two tags she placed differently in dark mode.
+const PIECES: { file: string; kind: Kind; x: number; y: number; w: number; h: number; dark?: { x: number; y: number }; parallax?: number }[] = [
+  { file: "wireframe", kind: "panel", x: -61.57, y: 149.5, w: 274, h: 216.5, parallax: 0.08 },
+  { file: "notes-window", kind: "panel", x: 269.56, y: 604.5, w: 226, h: 177, parallax: 0.12 },
+  { file: "code-window", kind: "panel", x: 1060, y: 585.01, w: 265, h: 211, parallax: 0.1 },
+  { file: "move-naija", kind: "panel", x: 1353.5, y: 367.5, w: 148.5, h: 296, parallax: 0.16 },
+  { file: "vscode", kind: "app", x: 336.5, y: 82.03, w: 74, h: 72.5, parallax: 0.05 },
+  { file: "figma", kind: "app", x: 1036, y: 78, w: 66, h: 66, parallax: 0.06 },
+  { file: "notion", kind: "app", x: 139, y: 457, w: 66, h: 66, parallax: 0.07 },
+  { file: "claude", kind: "app", x: 777, y: 631.5, w: 75.5, h: 75.5, parallax: 0.09 },
+  { file: "tag-human-first-designer", kind: "tag", x: 202, y: 168, w: 160, h: 48.5, dark: { x: 220, y: 166 } },
+  { file: "tag-design-dev-collaboration", kind: "tag", x: 695, y: 153, w: 176.5, h: 48.5, dark: { x: 709, y: 137 } },
+  { file: "tag-ai-assisted-designer", kind: "tag", x: 1009, y: 224, w: 156, h: 46.5 },
+  { file: "tag-ui-designer", kind: "tag", x: 171, y: 357, w: 103, h: 43 },
+  { file: "tag-ux-researcher", kind: "tag", x: 1119, y: 537, w: 119, h: 44 },
+  { file: "tag-ai-assisted-builder", kind: "tag", x: 529, y: 630, w: 147, h: 43.5 },
+];
+
+// Her code window's code, typed out by hero-motion.tsx. The window is rotated
+// 7 degrees in her frame; its top-left corner sits 1px left of and 29px below
+// the image's top-left, and the text starts 17.2 / 44.6px into the window.
+export const HERO_CODE = 'const experience = {\n  strategy: "Human-first",\n  design: "Thoughtful",\n  build: "AI-assisted"\n};';
+
+const place = (x: number, y: number, w: number, h: number): React.CSSProperties => ({
+  left: `calc(50% + ${x - W / 2}px)`,
+  top: `calc(50% + ${y - MIDDLE}px)`,
+  width: w,
+  height: h,
+});
 
 export function Hero() {
   return (
@@ -33,16 +66,38 @@ export function Hero() {
       className="relative overflow-hidden bg-surface px-4 pb-28 pt-24 font-dm wide:h-[max(733px,calc(100svh-68px))] wide:p-0"
       style={{ "--text-top": `calc(50% + ${TEXT_TOP - MIDDLE}px)` } as React.CSSProperties}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute hidden wide:block"
-        style={{ left: `calc(50% + ${ART.x - W / 2}px)`, top: `calc(50% + ${ART.y - MIDDLE}px)`, width: ART.w, height: ART.h }}
-      >
-        <Image src="/hero/hero-light.webp" alt="" fill unoptimized priority className="show-light" />
-        <Image src="/hero/hero-dark.webp" alt="" fill unoptimized priority className="show-dark" />
+      {/* Grid */}
+      <div aria-hidden="true" className="pointer-events-none absolute hidden wide:block" style={place(0, 0, 1440, 733)}>
+        <div className="hp-in size-full" data-hp-grid>
+          <Image src="/hero/grid-light.webp" alt="" fill unoptimized priority className="show-light" />
+          <Image src="/hero/grid-dark.webp" alt="" fill unoptimized priority className="show-dark" />
+        </div>
       </div>
 
-      {/* 16px between the three lines, 78px down to the button. */}
+      {/* Panels and app tiles, behind the text */}
+      {(["light", "dark"] as const).map((theme) => (
+        <div key={theme} aria-hidden="true" className={`pointer-events-none absolute inset-0 hidden wide:block show-${theme}`}>
+          {PIECES.filter((p) => p.kind !== "tag").map((p) => (
+            <div key={p.file} className="absolute" style={place(p.x, p.y, p.w, p.h)} data-hp-float={p.parallax}>
+              <div className="hp-in relative size-full" data-kind={p.kind}>
+                <Image src={`/hero/${p.file}-${theme}.webp`} alt="" fill unoptimized priority />
+                {p.file === "code-window" && (
+                  <div className="absolute left-[-1px] top-[29px] origin-top-left -rotate-7">
+                    <pre
+                      data-hp-code
+                      className="absolute left-[17.2px] top-[44.6px] m-0 font-code text-[9.2px] font-bold leading-[11.04px] tracking-[-0.092px] whitespace-pre text-code"
+                    >
+                      {HERO_CODE}
+                    </pre>
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      ))}
+
+      {/* Her name, the two lines and the button. 16px between the lines, 78px down to the button. */}
       <div className="relative flex flex-col items-center text-center wide:absolute wide:inset-x-0 wide:top-[var(--text-top)]">
         <p className="text-sm font-semibold leading-5 tracking-[-0.5px] text-subtle sm:text-base sm:leading-[22px] sm:tracking-[-1px]">
           {heroEyebrow}
@@ -65,6 +120,24 @@ export function Hero() {
           </svg>
         </a>
       </div>
+
+      {/* Cursor tags: above the text, as on onlines, but never in the way of a click */}
+      {(["light", "dark"] as const).map((theme) => (
+        <div key={theme} aria-hidden="true" className={`pointer-events-none absolute inset-0 hidden wide:block show-${theme}`}>
+          {PIECES.filter((p) => p.kind === "tag").map((p, i) => {
+            const at = theme === "dark" && p.dark ? p.dark : p;
+            return (
+              <div key={p.file} className="absolute" style={place(at.x, at.y, p.w, p.h)} data-hp-tag={i}>
+                <div className="hp-tag relative size-full">
+                  <Image src={`/hero/${p.file}-${theme}.webp`} alt="" fill unoptimized priority />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ))}
+
+      <HeroMotion />
     </section>
   );
 }
