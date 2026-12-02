@@ -68,7 +68,7 @@
   --nav-current: #2849f2; /* Primary/800 */
   --on-primary: #f3f3f5; /* neutrals/100 */
   /* Opening screen, "intro page" 581:450 */
-  --intro-bg: #0d0d0d; /* edge average of her dark image */
+  --intro-bg: #101011; /* neutrals/900: her picture now sits on flat black (2 Dec) */
   --intro-fg: #f3f3f5; /* neutrals/100 */
   --intro-muted: #aaaaae; /* neutrals/300 */
   --intro-control: #bdbcc0; /* neutrals/200, the Sound switch */

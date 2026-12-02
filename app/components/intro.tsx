@@ -62,7 +62,7 @@ export function Intro() {
           (.intro-art in globals.css). */}
       <div className="intro-art relative aspect-square w-[min(100vw,100svh)]">
         <Image
-          src="/intro/enter.png"
+          src="/intro/enter-dark.png"
           alt="A hand holding an open blue ring box. Inside, where the ring would be, is a keyboard Enter key."
           fill
           fetchPriority="high"
