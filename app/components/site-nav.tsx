@@ -7,7 +7,7 @@ type NavItem = { label: string; href: string };
 
 /**
  * Her nav component ("nav items", 585:1189): Work, Me, Contact in DM Sans
- * 18/22, -1px, neutrals/800. The current item gets a 1px neutrals/900 line
+ * 18/22, -1px, neutrals/700 (neutrals/300 in dark). The current item gets a 1px neutrals/900 line
  * along the bottom of its 22px box (her variants work / me / contact). At the
  * top of the home page nothing is current (her Default variant).
  */
@@ -71,7 +71,7 @@ export function SiteNav({ items }: { items: NavItem[] }) {
             key={item.href}
             href={href}
             aria-current={isCurrent ? "page" : undefined}
-            className={`text-lg leading-[22px] tracking-[-1px] text-fg-muted ${
+            className={`text-lg leading-[22px] tracking-[-1px] text-subtle ${
               isCurrent ? "shadow-[inset_0_-1px_0_var(--fg)]" : ""
             }`}
           >

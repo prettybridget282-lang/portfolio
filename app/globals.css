@@ -45,6 +45,11 @@
   --chip: #f3f3f5; /* neutrals/100, filter track and project tags */
   --chip-fg: #353436; /* neutrals/800 */
   --cta: #002afd; /* Primary/900, "All" pill and Read more */
+  /* Hero + header + dock, 691:2740 (2 Dec) */
+  --header-rule: #f3f3f5; /* neutrals/100, line under the header */
+  --statement: #59595a; /* neutrals/700, the line under her name */
+  --dock: #ffffff; /* the bottom-left dock panel */
+  --dock-rule: #e0e0e3; /* its 1px edge */
 }
 
 [data-theme="light"] {
@@ -74,12 +79,22 @@
   --chip: #353436; /* neutrals/800 */
   --chip-fg: #aaaaae; /* neutrals/300 */
   --cta: #2849f2; /* Primary/800 */
+  /* Hero + header + dock, 691:3697 (2 Dec) */
+  --header-rule: #353436; /* neutrals/800 */
+  --statement: #bdbcc0; /* neutrals/200 */
+  --dock: #101011; /* neutrals/900 */
+  --dock-rule: #353436; /* neutrals/800 */
 }
 
 /* The theme switch shows the mode you're in: sun in light, moon in dark. */
 [data-theme="dark"] .icon-sun,
 :root:not([data-theme="dark"]) .icon-moon {
   display: none;
+}
+
+/* 1180px: wide enough for her hero artwork around the name. */
+@theme {
+  --breakpoint-wide: 73.75rem;
 }
 
 @theme inline {
@@ -115,6 +130,10 @@
   --color-chip: var(--chip);
   --color-chip-fg: var(--chip-fg);
   --color-cta: var(--cta);
+  --color-header-rule: var(--header-rule);
+  --color-statement: var(--statement);
+  --color-dock: var(--dock);
+  --color-dock-rule: var(--dock-rule);
 }
 
 /* Carousels scroll sideways without showing a scrollbar. */
@@ -307,9 +326,12 @@ html:not([data-entered]):has(#intro) {
   overflow: hidden;
 }
 
-/* Her dark picture in dark mode, the light one in light mode. */
+/* Her dark picture in dark mode, the light one in light mode (also the hero
+   artwork and the dock's theme icon: .show-light / .show-dark). */
 [data-theme="dark"] .intro-light,
-:root:not([data-theme="dark"]) .intro-dark {
+:root:not([data-theme="dark"]) .intro-dark,
+[data-theme="dark"] .show-light,
+:root:not([data-theme="dark"]) .show-dark {
   display: none;
 }
 

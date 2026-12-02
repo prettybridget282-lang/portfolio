@@ -1,77 +1,70 @@
-import { heroHeadline, heroTags } from "@/lib/content";
+import type React from "react";
+import Image from "next/image";
+import { heroEyebrow, heroName, heroStatement } from "@/lib/content";
 
 /*
-  Her hero, from the home page frame on Approved screens ("hero section/
-  refined" 585:1265 in 585:1309, 20 Nov): one headline in DM Sans Bold
-  96/96, -6px, four cursor tags around it, and Scroll in the corner.
+  Her hero, from "Hero / light — clarity" (691:2740) and "Hero / dark — clarity"
+  (691:3697) on the Design page, 2 Dec.
 
-  Her earlier call stands: the hero fills the screen (below the 68px header)
-  rather than being a fixed height, so Scroll stays in view. It is never
-  shorter than her frame's 733px, and on a screen where it is exactly 733px
-  tall it is her frame exactly. Every position is measured from the hero's
-  middle (366.5px down her frame), so the layout holds at any screen height.
+  Two layers:
+    1. the artwork — her faded square grid plus the collage around the name
+       (tool tiles, wireframes, the Move Naija phone, the code window and the
+       six cursor tags) — exported from each frame at 2x, text left out. The
+       collage runs past the frame's sides (the wireframe on the left, the
+       phone on the right), so the export does too, on her background colour;
+    2. the real text and the View my work button.
+
+  Her hero is 1440 x 733 below the 68px header. As before, it fills the screen
+  (never shorter than 733px) and everything is placed from its middle, so on a
+  frame-sized screen it is her frame exactly and on any other it stays centred.
+  Below 1180px wide the artwork would crowd the name, so it's left out there.
 */
-// The centre of her headline box in the Figma frame: x 251, width 927, so
-// 714.5, not the frame's 720. The page centres the headline exactly and
-// measures the tags from the box's centre, so each tag keeps its place
-// next to the words.
-const CENTRE = 714.5;
-// Half her hero's height: the line everything is measured from, up and down.
-const MIDDLE = 366.5;
+const W = 1440;
+const MIDDLE = 366.5; // half of 733
 
-const radius = { tl: "0 20px 20px 20px", tr: "20px 0 20px 20px", br: "20px 20px 0 20px", bl: "20px 20px 20px 0" };
+// Where the artwork sits in her 1440 x 733 hero, and where the text block starts.
+const ART = { x: -79, y: 0, w: 1599, h: 813 };
+const TEXT_TOP = 224; // her "Positioning — design and build"
 
 export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-surface px-4 pb-24 pt-16 font-dm lg:h-[max(733px,calc(100svh-68px))] lg:px-0 lg:pb-0 lg:pt-[calc(max(733px,100svh_-_68px)/2_-_136.5px)]"
+      className="relative overflow-hidden bg-surface px-4 pb-28 pt-24 font-dm wide:h-[max(733px,calc(100svh-68px))] wide:p-0"
+      style={{ "--text-top": `calc(50% + ${TEXT_TOP - MIDDLE}px)` } as React.CSSProperties}
     >
-      {/* Her headline box is 927px wide, which breaks the line after "love". */}
-      <h1 className="relative z-10 mx-auto max-w-[927px] text-center text-[44px] font-bold leading-[48px] tracking-[-2px] text-fg sm:text-[64px] sm:leading-[72px] sm:tracking-[-4px] lg:text-[96px] lg:leading-[96px] lg:tracking-[-6px]">
-        {heroHeadline}
-      </h1>
-
-      {/* Cursor tags: decoration, so hidden from screen readers. Shown only
-          where the screen is wide enough to hold her layout without them
-          running off the edge. */}
-      <div aria-hidden="true" className="hidden min-[1180px]:block">
-        {heroTags.map((tag) => (
-          <div key={tag.label}>
-            <span
-              className="absolute whitespace-nowrap px-4 py-2 text-lg leading-[22px] tracking-[-1px] text-on-primary"
-              style={{
-                left: `calc(50% + ${tag.x - CENTRE}px)`,
-                top: `calc(50% + ${tag.y - MIDDLE}px)`,
-                background: tag.color,
-                borderRadius: radius[tag.corner],
-              }}
-            >
-              {tag.label}
-            </span>
-            <svg
-              className="absolute"
-              width="20"
-              height="20"
-              viewBox="0 0 20 20"
-              style={{ left: `calc(50% + ${tag.arrow.x - CENTRE}px)`, top: `calc(50% + ${tag.arrow.y - MIDDLE}px)` }}
-            >
-              <path d={tag.arrow.d} fill={tag.color} stroke={tag.color} strokeWidth="2" strokeLinejoin="round" />
-            </svg>
-          </div>
-        ))}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute hidden wide:block"
+        style={{ left: `calc(50% + ${ART.x - W / 2}px)`, top: `calc(50% + ${ART.y - MIDDLE}px)`, width: ART.w, height: ART.h }}
+      >
+        <Image src="/hero/hero-light.webp" alt="" fill unoptimized priority className="show-light" />
+        <Image src="/hero/hero-dark.webp" alt="" fill unoptimized priority className="show-dark" />
       </div>
 
-      {/* Scroll cue: 64px from the right edge, 18px from the bottom. */}
-      <a
-        href="#work"
-        className="absolute bottom-5 right-4 hidden items-center gap-2.5 px-3 py-2.5 text-lg leading-[22px] tracking-[-1px] text-fg sm:flex lg:bottom-[18px] lg:right-16"
-      >
-        Scroll
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M7 10L12 15M12 15L17 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </a>
+      {/* 16px between the three lines, 78px down to the button. */}
+      <div className="relative flex flex-col items-center text-center wide:absolute wide:inset-x-0 wide:top-[var(--text-top)]">
+        <p className="text-sm font-semibold leading-5 tracking-[-0.5px] text-subtle sm:text-base sm:leading-[22px] sm:tracking-[-1px]">
+          {heroEyebrow}
+        </p>
+        <h1 className="mt-4 text-[52px] font-bold leading-[56px] tracking-[-3px] text-fg sm:text-[80px] sm:leading-[84px] sm:tracking-[-5px] wide:text-[112px] wide:leading-[112px] wide:tracking-[-6px]">
+          {heroName}
+        </h1>
+        <p className="mt-4 max-w-[680px] text-base leading-6 tracking-[-0.5px] text-statement sm:text-xl sm:leading-[22px] sm:tracking-[-1px]">
+          {heroStatement}
+        </p>
+
+        <a
+          href="#work"
+          className="mt-12 inline-flex items-center gap-2 rounded-xl bg-fg px-6 py-[15px] text-base leading-[22px] tracking-[-1px] text-surface wide:mt-[78px]"
+        >
+          View my work
+          {/* Her "Iconex/Filled/Down" */}
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M9 3.5V14.5M9 14.5L5 10.5M9 14.5L13 10.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </a>
+      </div>
     </section>
   );
 }

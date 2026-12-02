@@ -11,13 +11,12 @@ import { toggleTheme, useIsDark } from "@/app/components/theme-toggle";
 type NavItem = { label: string; href: string };
 
 /**
- * Her top header (Figma: "top header" 583:530 in the home page frame
- * 585:1309, 20 Nov). 68px tall: 24px above, 12px below, 64px at each side.
- * Logo left; Work / Me / Contact centred between logo and the right-hand
- * group; then her local time with the Nigerian flag, the light/dark switch
- * and the sound switch, 32px apart.
+ * Her top header (Figma "top header" in 691:2740 / 691:3697, 2 Dec). 68px tall,
+ * 64px in at each side, a 1px line along the bottom. Logo on the left, Work /
+ * Me / Contact on the right. Her local time and the theme and sound switches
+ * have moved out of it, into the dock in the bottom-left corner.
  *
- * Phones keep 16px gutters, drop the clock, and swap the nav row for a Menu.
+ * Phones keep 16px gutters and swap the nav row for a Menu.
  *
  * A case study page hides it: there the only way out is "Back to work".
  */
@@ -26,25 +25,19 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
   if (pathname.startsWith("/work/")) return null;
 
   return (
-    <header className="bg-surface-header font-dm">
-      <div className="flex h-[68px] items-center justify-between gap-2.5 px-4 pb-3 pt-6 lg:px-16">
-        {/* "Bree" and the full stop at 40px, the heart at 12px, all on a
-            32px line: her logo component (logo=light / logo=dark). */}
-        <Link href="/" className="font-logo text-[40px] leading-8 text-fg" aria-label="Bree, home">
-          Bree <span className="text-xs">💙</span>.
-        </Link>
+    <>
+      <header className="border-b border-header-rule bg-surface-header font-dm">
+        <div className="flex h-[68px] items-center justify-between gap-2.5 px-4 lg:px-16">
+          {/* "Bree" and the full stop at 40px, the heart at 12px, all on a
+              32px line: her logo component. */}
+          <Link href="/" className="font-logo text-[40px] leading-8 text-fg" aria-label="Bree, home">
+            Bree <span className="text-xs">💙</span>.
+          </Link>
 
-        <SiteNav items={nav} />
-
-        <div className="flex items-center gap-6 sm:gap-8">
-          <LagosClock />
-          <ThemeIcon />
-          <SoundIcon />
+          <SiteNav items={nav} />
 
           <details className="relative sm:hidden">
-            <summary className="cursor-pointer list-none text-lg leading-[22px] tracking-[-1px] text-fg">
-              Menu
-            </summary>
+            <summary className="cursor-pointer list-none text-lg leading-[22px] tracking-[-1px] text-fg">Menu</summary>
             <div className="absolute right-0 z-50 mt-3 flex w-44 flex-col gap-4 rounded-2xl bg-surface-header p-4 shadow-lg ring-1 ring-fg/10">
               {nav.map((item) => (
                 <a
@@ -52,7 +45,7 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
                   // Section links go via the home page, so they also work
                   // from /about. #contact is the footer, on every page.
                   href={item.href.startsWith("#") && item.href !== "#contact" ? `/${item.href}` : item.href}
-                  className="text-lg leading-[22px] tracking-[-1px] text-fg-muted"
+                  className="text-lg leading-[22px] tracking-[-1px] text-subtle"
                 >
                   {item.label}
                 </a>
@@ -60,8 +53,27 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
             </div>
           </details>
         </div>
-      </div>
-    </header>
+      </header>
+
+      <ScreenDock />
+    </>
+  );
+}
+
+/**
+ * Her "Screen utilities — bottom-left dock": the time in Nigeria, then the
+ * theme and sound switches, in a panel that stays in the bottom-left corner
+ * while the page scrolls. 48px from the left, 30px from the bottom; 8px
+ * padding, 12px gaps, 16px corners, 1px edge. Each switch is a 44px square
+ * with 10px corners and an 18px icon.
+ */
+function ScreenDock() {
+  return (
+    <div className="fixed bottom-4 left-4 z-30 flex items-center gap-3 rounded-2xl border border-dock-rule bg-dock p-2 font-dm sm:bottom-[30px] sm:left-12">
+      <LagosClock />
+      <ThemeSwitch />
+      <SoundSwitch />
+    </div>
   );
 }
 
@@ -80,7 +92,7 @@ function LagosClock() {
   }, []);
 
   return (
-    <p className="hidden items-center gap-2 text-base leading-[22px] tracking-[-1px] text-subtle sm:flex">
+    <p className="flex items-center gap-2 pl-px text-base leading-[22px] tracking-[-1px] text-subtle">
       <Image src="/flag-ng.png" alt="" width={16} height={16} className="size-4" />
       <span className="sr-only">Bridget&apos;s time in Nigeria: </span>
       <time suppressHydrationWarning>{time}</time>
@@ -88,27 +100,29 @@ function LagosClock() {
   );
 }
 
-// Both switches are 18px icons, as in her header. The invisible ::before
-// widens what you can tap without moving the icons apart.
-const iconButton =
-  "relative grid size-[18px] cursor-pointer place-items-center text-fg before:absolute before:-inset-3 before:content-['']";
+const switchButton = "grid size-11 cursor-pointer place-items-center rounded-[10px] bg-chip text-fg";
 
-/** Sun in light mode, moon in dark: the mode you're in, as on her intro page. */
-function ThemeIcon() {
+/** Shows the mode you'd switch TO, as in her frames: a moon in light mode, a sun in dark. */
+function ThemeSwitch() {
   const dark = useIsDark();
   return (
-    <button type="button" onClick={toggleTheme} aria-label="Dark mode" aria-pressed={dark} className={iconButton}>
-      {/* Figma "General / Mode - Light", 18px (587:1335) */}
-      <svg className="icon-sun" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      className={switchButton}
+    >
+      {/* Her "General / Mode - Dark", drawn at 18px */}
+      <svg className="show-light" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
-          d="M9 14.25C9.41421 14.25 9.75 14.5858 9.75 15V15.75C9.75 16.1642 9.41421 16.5 9 16.5C8.58579 16.5 8.25 16.1642 8.25 15.75V15C8.25 14.5858 8.58579 14.25 9 14.25ZM4.22754 12.7119C4.52045 12.4194 4.99533 12.4192 5.28809 12.7119C5.58098 13.0048 5.58098 13.4805 5.28809 13.7734L4.75781 14.3037C4.46507 14.5964 3.99019 14.5962 3.69727 14.3037C3.40437 14.0108 3.40437 13.5351 3.69727 13.2422L4.22754 12.7119ZM12.7119 12.7119C13.0047 12.4192 13.4795 12.4194 13.7725 12.7119L14.3027 13.2422C14.5956 13.5351 14.5956 14.0108 14.3027 14.3037C14.0098 14.5962 13.5349 14.5964 13.2422 14.3037L12.7119 13.7734C12.419 13.4805 12.419 13.0048 12.7119 12.7119ZM9 5.25C11.0711 5.25 12.75 6.92893 12.75 9C12.75 11.0711 11.0711 12.75 9 12.75C6.92893 12.75 5.25 11.0711 5.25 9C5.25 6.92893 6.92893 5.25 9 5.25ZM3 8.25C3.41421 8.25 3.75 8.58579 3.75 9C3.75 9.41421 3.41421 9.75 3 9.75H2.25C1.83579 9.75 1.5 9.41421 1.5 9C1.5 8.58579 1.83579 8.25 2.25 8.25H3ZM15.75 8.25C16.1642 8.25 16.5 8.58579 16.5 9C16.5 9.41421 16.1642 9.75 15.75 9.75H15C14.5858 9.75 14.25 9.41421 14.25 9C14.25 8.58579 14.5858 8.25 15 8.25H15.75ZM3.69629 3.69629C3.98904 3.40354 4.46391 3.40382 4.75684 3.69629L5.28809 4.22656C5.58097 4.51946 5.58098 4.99519 5.28809 5.28809C4.99519 5.58098 4.51946 5.58097 4.22656 5.28809L3.69629 4.75684C3.40382 4.46391 3.40354 3.98904 3.69629 3.69629ZM13.2432 3.69629C13.5361 3.40382 14.011 3.40354 14.3037 3.69629C14.5965 3.98904 14.5962 4.46391 14.3037 4.75684L13.7734 5.28809C13.4805 5.58097 13.0048 5.58098 12.7119 5.28809C12.419 4.99519 12.419 4.51946 12.7119 4.22656L13.2432 3.69629ZM9 1.5C9.41421 1.5 9.75 1.83579 9.75 2.25V3C9.75 3.41421 9.41421 3.75 9 3.75C8.58579 3.75 8.25 3.41421 8.25 3V2.25C8.25 1.83579 8.58579 1.5 9 1.5Z"
+          d="M10.4736 2.11593C10.8366 2.0603 11.2012 2.20794 11.4229 2.50069C11.6443 2.79343 11.6872 3.18414 11.5352 3.51827C11.1917 4.27323 11 5.11277 11 5.99972C11 9.31342 13.6863 11.9997 17 11.9997C18.2747 11.9997 19.454 11.6037 20.4248 10.9274L20.542 10.8571C20.8237 10.7133 21.1601 10.7103 21.4473 10.8552C21.7752 11.0208 21.986 11.3531 21.9961 11.7204C21.9986 11.8132 22 11.9063 22 11.9997C22 17.5226 17.5228 21.9997 12 21.9997C6.47715 21.9997 2 17.5226 2 11.9997C2.00008 6.99544 5.67508 2.8515 10.4736 2.11593Z"
           fill="currentColor"
         />
       </svg>
-      {/* Her moon (General / Mode - Dark), drawn at 18px */}
-      <svg className="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      {/* Her "General / Mode - Light", 18px */}
+      <svg className="show-dark" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
         <path
-          d="M10.4736 2.11593C10.8366 2.0603 11.2012 2.20794 11.4229 2.50069C11.6443 2.79343 11.6872 3.18414 11.5352 3.51827C11.1917 4.27323 11 5.11277 11 5.99972C11 9.31342 13.6863 11.9997 17 11.9997C18.2747 11.9997 19.454 11.6037 20.4248 10.9274L20.542 10.8571C20.8237 10.7133 21.1601 10.7103 21.4473 10.8552C21.7752 11.0208 21.986 11.3531 21.9961 11.7204C21.9986 11.8132 22 11.9063 22 11.9997C22 17.5226 17.5228 21.9997 12 21.9997C6.47715 21.9997 2 17.5226 2 11.9997C2.00008 6.99544 5.67508 2.8515 10.4736 2.11593Z"
+          d="M9 14.25C9.41421 14.25 9.75 14.5858 9.75 15V15.75C9.75 16.1642 9.41421 16.5 9 16.5C8.58579 16.5 8.25 16.1642 8.25 15.75V15C8.25 14.5858 8.58579 14.25 9 14.25ZM4.22754 12.7119C4.52045 12.4194 4.99533 12.4192 5.28809 12.7119C5.58098 13.0048 5.58098 13.4805 5.28809 13.7734L4.75781 14.3037C4.46507 14.5964 3.99019 14.5962 3.69727 14.3037C3.40437 14.0108 3.40437 13.5351 3.69727 13.2422L4.22754 12.7119ZM12.7119 12.7119C13.0047 12.4192 13.4795 12.4194 13.7725 12.7119L14.3027 13.2422C14.5956 13.5351 14.5956 14.0108 14.3027 14.3037C14.0098 14.5962 13.5349 14.5964 13.2422 14.3037L12.7119 13.7734C12.419 13.4805 12.419 13.0048 12.7119 12.7119ZM9 5.25C11.0711 5.25 12.75 6.92893 12.75 9C12.75 11.0711 11.0711 12.75 9 12.75C6.92893 12.75 5.25 11.0711 5.25 9C5.25 6.92893 6.92893 5.25 9 5.25ZM3 8.25C3.41421 8.25 3.75 8.58579 3.75 9C3.75 9.41421 3.41421 9.75 3 9.75H2.25C1.83579 9.75 1.5 9.41421 1.5 9C1.5 8.58579 1.83579 8.25 2.25 8.25H3ZM15.75 8.25C16.1642 8.25 16.5 8.58579 16.5 9C16.5 9.41421 16.1642 9.75 15.75 9.75H15C14.5858 9.75 14.25 9.41421 14.25 9C14.25 8.58579 14.5858 8.25 15 8.25H15.75ZM3.69629 3.69629C3.98904 3.40354 4.46391 3.40382 4.75684 3.69629L5.28809 4.22656C5.58097 4.51946 5.58098 4.99519 5.28809 5.28809C4.99519 5.58098 4.51946 5.58097 4.22656 5.28809L3.69629 4.75684C3.40382 4.46391 3.40354 3.98904 3.69629 3.69629ZM13.2432 3.69629C13.5361 3.40382 14.011 3.40354 14.3037 3.69629C14.5965 3.98904 14.5962 4.46391 14.3037 4.75684L13.7734 5.28809C13.4805 5.58097 13.0048 5.58098 12.7119 5.28809C12.419 4.99519 12.419 4.51946 12.7119 4.22656L13.2432 3.69629ZM9 1.5C9.41421 1.5 9.75 1.83579 9.75 2.25V3C9.75 3.41421 9.41421 3.75 9 3.75C8.58579 3.75 8.25 3.41421 8.25 3V2.25C8.25 1.83579 8.58579 1.5 9 1.5Z"
           fill="currentColor"
         />
       </svg>
@@ -116,13 +130,13 @@ function ThemeIcon() {
   );
 }
 
-/** Speaker on / speaker off. Same setting as the Sound switch on the intro page. */
-function SoundIcon() {
+/** Speaker on / speaker off. Same setting as the Sound switch on the opening screen. */
+function SoundSwitch() {
   const on = useSoundOn();
   return (
-    <button type="button" onClick={toggleSound} aria-label="Sound" aria-pressed={on} className={iconButton}>
+    <button type="button" onClick={toggleSound} aria-label="Sound" aria-pressed={on} className={switchButton}>
       {on ? (
-        // Figma "Media / Volume Up", 18px (587:1371)
+        // Her "Media / Volume Up", 18px
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
           <path
             d="M7.82031 3.78979C8.62943 3.21657 9.78491 3.57623 10.084 4.52905L10.1328 4.72729L10.2178 5.24976C10.4037 6.47295 10.5 7.72547 10.5 8.99976C10.5 10.4561 10.3744 11.8839 10.1328 13.2722C9.94147 14.3716 8.68344 14.8213 7.82031 14.2097L5.95605 12.8875C5.82939 12.7978 5.67767 12.7498 5.52246 12.7498H3.75C2.50736 12.7498 1.5 11.7424 1.5 10.4998V7.49976C1.50014 6.25723 2.50745 5.24976 3.75 5.24976H5.52246C5.67772 5.24972 5.82937 5.20181 5.95605 5.11206L7.82031 3.78979ZM15.5273 5.25366C15.9394 5.21275 16.3065 5.51357 16.3477 5.92554C16.4481 6.93676 16.5 7.96256 16.5 8.99976C16.5 10.037 16.4481 11.0627 16.3477 12.074C16.3067 12.4861 15.9395 12.7868 15.5273 12.7458C15.1154 12.7047 14.8146 12.3376 14.8555 11.9255C14.951 10.9635 15 9.98734 15 8.99976C15 8.01218 14.951 7.03598 14.8555 6.07397C14.8147 5.66204 15.1155 5.29478 15.5273 5.25366ZM12.5957 6.00269C13.0084 5.9687 13.3701 6.2756 13.4043 6.68823C13.4672 7.4505 13.5 8.22158 13.5 8.99976C13.5 9.77794 13.4672 10.549 13.4043 11.3113C13.3702 11.7241 13.0085 12.0308 12.5957 11.9968C12.1831 11.9626 11.8762 11.6009 11.9102 11.1882C11.9697 10.4669 12 9.73677 12 8.99976C12 8.26275 11.9697 7.53261 11.9102 6.81128C11.8763 6.39872 12.1832 6.03687 12.5957 6.00269Z"

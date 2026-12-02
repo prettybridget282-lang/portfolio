@@ -30,20 +30,13 @@ export const nav = [
   { label: "Contact", href: "#contact" },
 ]
 
-// Hero (Figma: Approved screens, "hero section/refined" 585:1265 inside her
-// home page frame 585:1309, 20 Nov). One headline, no tabs.
-export const heroHeadline = "I design apps you love and come back to."
-
-// The four cursor tags around the hero headline. x/y are her Figma positions
-// in the 1440 x 733 hero; the page places them relative to the hero's middle
-// so they keep hugging the headline on any wide screen. `corner` is the one
-// square corner, the one the arrow points out of.
-export const heroTags = [
-  { label: "UX researcher", color: "#cf0ccf", x: 1134, y: 372, corner: "tl", arrow: { x: 1120, y: 358, d: "M2 2L18 8L10.5 10.5L8 18L2 2Z" } },
-  { label: "Human-first designer", color: "#ef8725", x: 833, y: 450, corner: "tl", arrow: { x: 819, y: 436, d: "M2 2L18 8L10.5 10.5L8 18L2 2Z" } },
-  { label: "UI designer", color: "#08c14f", x: 169, y: 379, corner: "tr", arrow: { x: 278, y: 365, d: "M18 2L2 8L9.5 10.5L12 18L18 2Z" } },
-  { label: "AI-assisted builder", color: "#190ccf", x: 381, y: 458, corner: "tr", arrow: { x: 547, y: 442, d: "M18 2L2 8L9.5 10.5L12 18L18 2Z" } },
-] as const
+// Hero (Figma: Design page, "Hero / light — clarity" 691:2740 and
+// "Hero / dark — clarity" 691:3697, 2 Dec). Her name, with a role line above
+// and one sentence below. The tool tiles, wireframes, phone and cursor tags
+// around it are artwork exported from those frames (public/hero).
+export const heroEyebrow = "Product designer · AI-assisted builder"
+export const heroName = "Bridget Monday"
+export const heroStatement = "I turn complex ideas into clear interfaces and build what I design."
 
 // "Some of my work" (Figma: the "my work" frame 587:1495 inside 585:1309).
 // In her order. Each project's slides are exported from her Figma at 2x into
