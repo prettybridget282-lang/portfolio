@@ -1,6 +1,6 @@
 import { Hero } from "@/app/components/hero";
 import { Intro } from "@/app/components/intro";
-import { WorkShowcase } from "@/app/components/work-showcase";
+import { WorkGrid } from "@/app/components/work-grid";
 import {
   processSteps,
   testimonials,
@@ -24,7 +24,7 @@ export default function Home() {
       
       <Hero />
 
-      <WorkShowcase />
+      <WorkGrid />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-6">
 

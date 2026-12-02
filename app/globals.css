@@ -51,6 +51,9 @@
   --dock: #ffffff; /* the bottom-left dock panel */
   --dock-rule: #e0e0e3; /* its 1px edge */
   --code: #aaaaae; /* neutrals/300, the code in the hero's code window */
+  /* Work section, 696:4849 (3 Dec) */
+  --work: #ffffff; /* her frame's fill */
+  --work-label: #7d7c80; /* neutrals/600, "Selected work" */
 }
 
 [data-theme="light"] {
@@ -86,6 +89,10 @@
   --dock: #101011; /* neutrals/900 */
   --dock-rule: #353436; /* neutrals/800 */
   --code: #59595a; /* neutrals/700 */
+  /* Work section: no dark frame yet, so the hero's dark background and her
+     lighter grey for the label */
+  --work: #101011; /* neutrals/900 */
+  --work-label: #98989b; /* neutrals/400 */
 }
 
 /* The theme switch shows the mode you're in: sun in light, moon in dark. */
@@ -137,6 +144,8 @@
   --color-dock: var(--dock);
   --color-dock-rule: var(--dock-rule);
   --color-code: var(--code);
+  --color-work: var(--work);
+  --color-work-label: var(--work-label);
   --font-code: var(--font-jetbrains);
 }
 
