@@ -21,7 +21,7 @@ const CARDS = [
 export function WorkGrid() {
   return (
     <section id="work" className="scroll-mt-4 bg-work font-dm">
-      <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-16">
+      <div className="px-4 py-16 lg:px-16">
         <p className="text-xs font-semibold leading-4 tracking-[-0.5px] text-work-label">Selected work</p>
         <h2 className="mt-1 text-lg font-bold leading-[22px] tracking-[-1px] text-fg">
           A few things I’ve poured my heart into
