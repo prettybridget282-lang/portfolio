@@ -8,9 +8,10 @@ import Link from "next/link";
   two. Each card is exported from her Figma at 2x (public/work/grid) and opens
   that project's case study.
 
-  Her frame: 64px padding all round, 4px between label and heading, 32px down
-  to the cards, cards 644 x 387 with 24px between columns and 32px between
-  rows. On phones the cards stack.
+  Her frame (updated 3 Dec): 76px above, 64px below, sides matching the
+  header (64px, 16px under 1024px), 4px between label and heading, 64px down
+  to the cards, cards 644 x 387 with 12px corners, 24px between columns and
+  64px between rows. On phones the cards stack.
 */
 const CARDS = [
   { src: "/work/grid/move-naija-green.webp", href: "/work/move-naija", title: "Move Naija", alt: "Move Naija: six shots of the ride-hailing app, on phones held in hands and on its promo cards." },
@@ -22,15 +23,15 @@ const CARDS = [
 export function WorkGrid() {
   return (
     <section id="work" className="scroll-mt-4 bg-work font-dm">
-      <div className="px-4 py-16 lg:px-16">
+      <div className="px-4 pb-16 pt-[76px] lg:px-16">
         <p className="text-base leading-[22px] tracking-[-1px] text-work-label">Selected work</p>
         <h2 className="mt-1 text-2xl font-semibold leading-6 tracking-[-2px] text-fg">
           A few things I’ve poured my heart into
         </h2>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2 md:gap-x-6 md:gap-y-8">
+        <div className="mt-16 grid gap-6 md:grid-cols-2 md:gap-x-6 md:gap-y-16">
           {CARDS.map((card, i) => (
-            <Link key={i} href={card.href} aria-label={`${card.title} case study`} className="relative block aspect-[644/387] overflow-hidden">
+            <Link key={i} href={card.href} aria-label={`${card.title} case study`} className="relative block aspect-[644/387] overflow-hidden rounded-xl">
               <Image
                 src={card.src}
                 alt={card.alt}
