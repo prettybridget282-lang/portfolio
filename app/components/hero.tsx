@@ -93,6 +93,33 @@ export function Hero() {
         </div>
       ))}
 
+      {/* Her chat bubble (639:1175), where her first "Bridget Monday" hero had it:
+          top right, beside the Figma tile. 281 x 54, corners 20/20/20/1 (the
+          sharp one is the tail), 10/16px padding. Real text; it fades in and
+          floats with the panels. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute hidden wide:block"
+        style={place(1099, 141, 281, 54)}
+        data-hp-float={0.11}
+      >
+        <div className="hp-in size-full" data-kind="panel" data-delay="700">
+          <div className="flex size-full items-center gap-2.5 rounded-[20px_20px_20px_1px] bg-chat px-4 py-2.5 shadow-[0_1px_4px_rgba(0,0,0,0.1)] backdrop-blur-[10px]">
+            <div className="relative size-[34px] shrink-0">
+              <Image src="/portrait.jpg" alt="" width={33} height={33} unoptimized className="mt-px size-[33px] rounded-full object-cover" />
+              <span className="absolute right-0 top-0 size-2.5 rounded-full border border-chat-ring bg-[#43e749]" />
+            </div>
+            <div className="flex min-w-0 flex-1 flex-col gap-0.5 text-xs leading-4 tracking-[-0.5px]">
+              <p className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-chat-name">Bree</span>
+                <span className="text-chat-time">now</span>
+              </p>
+              <p className="text-chat-text">Let&apos;s create your new website.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Her name, the two lines and the button. 16px between the lines, 78px down to the button. */}
       <div className="relative flex flex-col items-center text-center wide:absolute wide:inset-x-0 wide:top-[var(--text-top)]">
         <p className="text-sm font-semibold leading-5 tracking-[-0.5px] text-subtle sm:text-base sm:leading-[22px] sm:tracking-[-1px]">

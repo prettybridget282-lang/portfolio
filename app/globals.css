@@ -54,6 +54,12 @@
   /* Work section, 696:4849 (3 Dec) */
   --work: #ffffff; /* her frame's fill */
   --work-label: #7d7c80; /* neutrals/600, "Selected work" */
+  /* Hero chat bubble, 639:1175 */
+  --chat: rgb(255 255 255 / 0.9);
+  --chat-name: #1d1d1f;
+  --chat-time: #888888;
+  --chat-text: #59595a; /* neutrals/700 */
+  --chat-ring: #f3f3f5; /* neutrals/100, around the green dot */
 }
 
 [data-theme="light"] {
@@ -93,6 +99,12 @@
      lighter grey for the label */
   --work: #101011; /* neutrals/900 */
   --work-label: #98989b; /* neutrals/400 */
+  /* Hero chat bubble, as on her dark hero (680:211) */
+  --chat: #353436; /* neutrals/800 */
+  --chat-name: #f3f3f5; /* neutrals/100 */
+  --chat-time: #aaaaae; /* neutrals/300 */
+  --chat-text: #bdbcc0; /* neutrals/200 */
+  --chat-ring: #353436; /* neutrals/800 */
 }
 
 /* The theme switch shows the mode you're in: sun in light, moon in dark. */
@@ -146,6 +158,11 @@
   --color-code: var(--code);
   --color-work: var(--work);
   --color-work-label: var(--work-label);
+  --color-chat: var(--chat);
+  --color-chat-name: var(--chat-name);
+  --color-chat-time: var(--chat-time);
+  --color-chat-text: var(--chat-text);
+  --color-chat-ring: var(--chat-ring);
   --font-code: var(--font-jetbrains);
 }
 

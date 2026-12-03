@@ -202,8 +202,9 @@ export function HeroMotion() {
         const img = inner.querySelector("img")?.getAttribute("src") ?? "";
         const kind = inner.dataset.kind;
         const appOrder = ["vscode", "figma", "notion", "claude"];
-        const delay =
-          kind === "app"
+        const delay = inner.dataset.delay
+          ? Number(inner.dataset.delay)
+          : kind === "app"
             ? 300 + appOrder.findIndex((n) => img.includes(`/${n}-`)) * 120
             : 120 + panelOrder.findIndex((n) => img.includes(`/${n}-`)) * 140;
         later(() => inner.classList.add("is-visible"), delay);
