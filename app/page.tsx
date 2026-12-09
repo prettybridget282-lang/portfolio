@@ -1,21 +1,33 @@
 import { Hero } from "@/app/components/hero";
 import { Intro } from "@/app/components/intro";
+import { WhatPeopleSay } from "@/app/components/what-people-say";
 import { WorkGrid } from "@/app/components/work-grid";
+import {
+  ChatGPTLogo,
+  ClaudeLogo,
+  FigmaLogo,
+  GeminiLogo,
+  GitHubLogo,
+  JitterLogo,
+  FramerLogo,
+  NotebookLMLogo,
+} from "@/app/components/tool-logos";
+
+/** Her tools, in her order (9 Dec). */
+const tools = [
+  { name: "Figma", Logo: FigmaLogo },
+  { name: "Claude", Logo: ClaudeLogo },
+  { name: "ChatGPT", Logo: ChatGPTLogo },
+  { name: "Gemini", Logo: GeminiLogo },
+  { name: "NotebookLM", Logo: NotebookLMLogo },
+  { name: "GitHub", Logo: GitHubLogo },
+  { name: "Jitter", Logo: JitterLogo },
+  { name: "Framer", Logo: FramerLogo },
+];
 import {
   processSteps,
   testimonials,
 } from "@/lib/content";
-
-function SectionLabel({ index, title }: { index: string; title: string }) {
-  return (
-    <div className="mb-10 flex items-baseline gap-4 border-t border-rule pt-4">
-      <span className="text-xs tracking-widest text-ink-faint">{index}</span>
-      <h2 className="text-xs uppercase tracking-[0.2em] text-ink-soft">
-        {title}
-      </h2>
-    </div>
-  );
-}
 
 export default function Home() {
   return (
@@ -26,32 +38,35 @@ export default function Home() {
 
       <WorkGrid />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-6">
+      <main className="w-full flex-1 bg-work px-4 font-dm lg:px-16">
 
         {/*
-          Process. Structured like the reference at abatisamuel.pro — numbered
-          rows, name and detail side by side — but as a plain hairline-divided
-          list rather than a bordered card, which matches the rest of this page
-          (no panels anywhere else on it).
+          Process: heading Medium 30/36 -0.9, then her five steps as rows on a
+          12-column grid (number col 1, name cols 2-4, detail cols 5-12)
+          between her neutral hairlines. Same 64px page sides. 9 Dec: out of
+          the blue card again, at her ask.
         */}
-        <section id="process" className="scroll-mt-24 pb-[120px] pt-[60px]">
-          <h2 className="mb-10 font-hero text-[32px] font-bold leading-tight tracking-[-0.02em] text-ink sm:text-[40px]">
+        <section id="process" className="scroll-mt-4 pb-[120px] pt-16">
+          <h2 className="text-[30px] font-medium leading-9 tracking-[-0.9px] text-fg">
             My Process
           </h2>
 
-          <ol className="border-t border-rule">
+          <ol className="mt-6">
             {processSteps.map((step, i) => (
               <li
                 key={step.name}
-                className="grid gap-2 border-b border-rule py-6 sm:grid-cols-[3rem_1fr_1.6fr] sm:items-baseline sm:gap-8 sm:py-8"
+                className={`grid gap-2 py-5 md:grid-cols-12 md:items-baseline md:gap-x-6 ${i > 0 ? "border-t border-header-rule" : ""}`}
               >
-                <span className="text-sm text-ink-faint">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="font-hero text-2xl font-medium leading-tight tracking-[-0.01em]">
-                  {step.name}
-                </h3>
-                <p className="text-base leading-relaxed text-ink-soft">
+                {/* Number and step name 12px apart (9 Dec, her ask); name in Medium, not Bold. */}
+                <div className="flex items-baseline gap-3 md:col-span-4">
+                  <span className="w-[18px] shrink-0 text-sm font-medium leading-5 text-work-label">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="text-lg font-medium leading-[22px] tracking-[-1px] text-fg">
+                    {step.name}
+                  </h3>
+                </div>
+                <p className="text-base leading-[26px] text-subtle md:col-span-8">
                   {step.detail}
                 </p>
               </li>
@@ -59,27 +74,32 @@ export default function Home() {
           </ol>
         </section>
 
-        {/* 04 Testimonials — renders once there are real ones */}
-        {testimonials.length > 0 && (
-          <section className="scroll-mt-24 py-20">
-            <SectionLabel index="03" title="Testimonials" />
-            <div className="grid gap-8 sm:grid-cols-2">
-              {testimonials.map((t) => (
-                <blockquote
-                  key={t.name}
-                  className="rounded-xl border border-rule bg-paper-raised p-8"
-                >
-                  <p className="font-hero text-xl leading-snug">
-                    “{t.quote}”
-                  </p>
-                  <footer className="mt-6 text-sm text-ink-soft">
-                    {t.name} · {t.title}
-                  </footer>
-                </blockquote>
-              ))}
-            </div>
-          </section>
-        )}
+        {/* What people say: after My Process, before Tools (her order, 9 Dec). */}
+        <WhatPeopleSay people={testimonials} />
+
+        {/*
+          Tools I reach for (9 Dec, her ask): after abdullahihabiba.com's
+          section, but each tool shown with its logo. Same heading as My
+          Process; each tool a pill (logo 20px + name 16 Medium) with her
+          neutral hairline border, wrapping on small screens.
+        */}
+        <section id="tools" className="scroll-mt-4 pb-[120px]">
+          <h2 className="text-[30px] font-medium leading-9 tracking-[-0.9px] text-fg">
+            Tools I reach for
+          </h2>
+          <ul className="mt-6 flex flex-wrap gap-3">
+            {tools.map(({ name, Logo }) => (
+              <li
+                key={name}
+                className="flex items-center gap-2 rounded-full border border-header-rule py-2.5 pl-3.5 pr-4 text-base font-medium leading-[22px] tracking-[-0.5px] text-fg"
+              >
+                <Logo />
+                {name}
+              </li>
+            ))}
+          </ul>
+        </section>
+
       </main>
     </>
   );

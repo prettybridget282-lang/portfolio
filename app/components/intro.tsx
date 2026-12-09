@@ -36,6 +36,9 @@ function enter() {
   }
   document.documentElement.setAttribute("data-entered", "");
   window.scrollTo(0, 0);
+  // Starts the music (site-music.tsx). Sent inside the click or
+  // key press, which is what lets the browser play sound.
+  window.dispatchEvent(new Event("portfolio:enter"));
 }
 
 export function Intro() {

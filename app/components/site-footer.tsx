@@ -1,53 +1,52 @@
-import { SocialIcon } from "@/app/components/social-icon";
+import { PoolLinks } from "@/app/components/pool-links";
 import { site } from "@/lib/content";
 
 /*
-  Contact, after the footer on rachelatwork.com/about: the page above ends in
-  big rounded corners and gives way to a black band holding the email address
-  set very large, one line in her own voice, and a row of plain social marks.
-  No form and no buttons. The resume lives in the nav only (her call).
+  Contact (9 Dec, her ask), laid out after ajanwachuku.work's footer, minus
+  its noughts-and-crosses game: her text on top, then a full-width band
+  between hairlines where her links are pool balls that break and spread
+  (pool-links.tsx), with a small hint in its corner, then a © line.
+  64px sides, her type, colours that follow light/dark.
 
   It closes every page, so the nav's Contact link always has somewhere to land.
 */
-export function SiteFooter() {
-  return (
-    <footer id="contact" className="scroll-mt-24 bg-black text-white">
-      <div className="mx-auto max-w-6xl px-6 pb-[100px] pt-[140px]">
-        {/* The address itself isn't shown (her call): it sits behind the mail
-            icon at the start of the social row. */}
-        <p className="max-w-[34rem] text-base font-medium leading-relaxed text-white/85">
-          Have a project in mind, a role to discuss, or just want to say hi?
-          I&rsquo;m always open to meaningful conversations and new
-          opportunities.
-        </p>
 
-        <ul className="mt-10 flex flex-wrap items-center gap-6">
-          <li>
-            <a
-              href={`mailto:${site.email}`}
-              aria-label={`Email ${site.email}`}
-              title={site.email}
-              className="block transition-colors hover:text-accent"
-            >
-              {/* 24, not 20: the envelope only fills 20×16 of its box, while X
-                  and LinkedIn fill theirs, so this makes them read the same size. */}
-              <SocialIcon label="Email" size={24} />
-            </a>
-          </li>
-          {site.socials.map((social) => (
-            <li key={social.label}>
-              <a
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={social.label}
-                className="block transition-colors hover:text-accent"
-              >
-                <SocialIcon label={social.label} size={20} />
-              </a>
-            </li>
-          ))}
-        </ul>
+// Each ball in its network's colour, so it reads before the icon does.
+const COLORS: Record<string, string> = {
+  Email: "#2849F2", // her Primary/800
+  X: "#141414",
+  LinkedIn: "#0A66C2",
+  Behance: "#1769FF",
+  WhatsApp: "#25D366",
+  Medium: "#000000",
+};
+
+export function SiteFooter() {
+  const links = [
+    { label: "Email", href: `mailto:${site.email}` },
+    ...site.socials,
+  ].map((l) => ({ ...l, color: COLORS[l.label] ?? "#59595a" }));
+
+  return (
+    <footer id="contact" className="scroll-mt-24 bg-work font-dm">
+      <div className="px-4 pb-10 pt-16 lg:px-16">
+        <h2 className="text-[30px] font-medium leading-9 tracking-[-0.9px] text-fg">
+          Have a project in mind?
+        </h2>
+        <p className="mt-4 max-w-[520px] text-base leading-[26px] text-subtle">
+          A role to discuss, or just want to say hi? I&rsquo;m always open to meaningful
+          conversations and new opportunities.
+        </p>
+      </div>
+
+      <div className="border-y border-header-rule">
+        <PoolLinks links={links} hint="Give the balls a nudge." />
+      </div>
+
+      {/* Tall bottom padding: her fixed clock/sound dock sits in the bottom-left corner, so the
+          last of the page stays clear of it. */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 pb-28 pt-5 text-sm leading-5 text-work-label lg:px-16">
+        <p>© 2026 made by Bree with 💙 and tokens :)</p>
       </div>
     </footer>
   );

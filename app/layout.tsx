@@ -1,16 +1,24 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Babylonica, Caveat, DM_Sans, Inter, JetBrains_Mono } from "next/font/google";
+import { Babylonica, Caveat, DM_Sans, Inter, JetBrains_Mono, Raleway } from "next/font/google";
 import { SiteFooter } from "@/app/components/site-footer";
 import { SiteHeader } from "@/app/components/site-header";
 import { ToolTrail } from "@/app/components/tool-trail";
+import { SiteMusic } from "@/app/components/site-music";
 import { nav, site } from "@/lib/content";
 import "./globals.css";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+});
+
+// Raleway: only in the Medi-Guard case study, where her style guide shows the app's typefaces.
+const raleway = Raleway({
+  variable: "--font-raleway",
+  subsets: ["latin"],
+  preload: false,
 });
 
 // v2 type, from her Figma: DM Sans for everything in the header and hero,
@@ -69,7 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       data-theme="light"
       suppressHydrationWarning
-      className={`${inter.variable} ${dmSans.variable} ${logo.variable} ${code.variable} ${hand.variable} ${hero.variable} h-full antialiased`}
+      className={`${inter.variable} ${raleway.variable} ${dmSans.variable} ${logo.variable} ${code.variable} ${hand.variable} ${hero.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
@@ -81,8 +89,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           The body behind it is black, so the corners curve into the contact
           footer, as on rachelatwork.com. The hairline along the bottom edge
           keeps the curve visible, since the page is already dark.
+          8 Dec: panel follows the modes (her --work: white / neutrals-900) and
+          clips its sections (overflow-clip keeps the header sticky). Square bottom: she removed the curve (8 Dec).
         */}
-        <div className="relative z-10 flex flex-1 flex-col rounded-b-[40px] border-b border-rule bg-paper sm:rounded-b-[64px]">
+        <div className="relative z-10 flex flex-1 flex-col overflow-clip border-b border-header-rule bg-work">
           <SiteHeader nav={nav} />
 
           {children}
@@ -91,6 +101,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteFooter />
 
         <ToolTrail />
+
+        {/* Her African lofi track on loop, played and paused from her Sound switches. */}
+        <SiteMusic />
 
         {/* Vercel Web Analytics: visit counts, pages, sources, countries and
             devices, readable only in her Vercel dashboard. Nothing renders. */}

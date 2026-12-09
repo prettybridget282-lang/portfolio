@@ -1,6 +1,7 @@
 import type React from "react";
 import Image from "next/image";
 import { HeroMotion } from "@/app/components/hero-motion";
+import { HeroPhone } from "@/app/components/hero-phone";
 import { heroEyebrow, heroName, heroStatement } from "@/lib/content";
 
 /*
@@ -30,11 +31,16 @@ const TEXT_TOP = 224; // her "Positioning — design and build"
 type Kind = "panel" | "app" | "tag";
 // x, y, w, h: where each image sits in her 1440 x 733 hero (from the Figma
 // bounds). `dark` holds the two tags she placed differently in dark mode.
-const PIECES: { file: string; kind: Kind; x: number; y: number; w: number; h: number; dark?: { x: number; y: number }; parallax?: number }[] = [
-  { file: "wireframe", kind: "panel", x: -61.57, y: 149.5, w: 274, h: 216.5, parallax: 0.08 },
+const PIECES: { file: string; kind: Kind; x: number; y: number; w: number; h: number; dark?: { x: number; y: number }; parallax?: number; fit?: boolean }[] = [
+  { file: "wireframe", kind: "panel", x: -61.57, y: 69.5, w: 274, h: 216.5, parallax: 0.08 },
   { file: "notes-window", kind: "panel", x: 269.56, y: 604.5, w: 226, h: 177, parallax: 0.12 },
   { file: "code-window", kind: "panel", x: 1060, y: 585.01, w: 265, h: 211, parallax: 0.1 },
-  { file: "move-naija", kind: "panel", x: 1353.5, y: 367.5, w: 148.5, h: 296, parallax: 0.16 },
+  // Move Naija phone (7 Dec, her ask): a complete phone with the live home
+  // screen (hero-phone.tsx), tilted like hers. Her picture was cut down the
+  // right side, so it moved in from x 1353.5 to sit whole inside the frame;
+  // `fit` keeps it whole on narrower screens too (never past the right edge).
+  // It stays still (7 Dec, her ask): no float, no scroll drift.
+  { file: "move-naija", kind: "panel", x: 1258, y: 232, w: 156.67, h: 310, parallax: 0.16, fit: true },
   { file: "vscode", kind: "app", x: 336.5, y: 82.03, w: 74, h: 72.5, parallax: 0.05 },
   { file: "figma", kind: "app", x: 1036, y: 78, w: 66, h: 66, parallax: 0.06 },
   { file: "notion", kind: "app", x: 139, y: 457, w: 66, h: 66, parallax: 0.07 },
@@ -52,8 +58,8 @@ const PIECES: { file: string; kind: Kind; x: number; y: number; w: number; h: nu
 // the image's top-left, and the text starts 17.2 / 44.6px into the window.
 export const HERO_CODE = 'const experience = {\n  strategy: "Human-first",\n  design: "Thoughtful",\n  build: "AI-assisted"\n};';
 
-const place = (x: number, y: number, w: number, h: number): React.CSSProperties => ({
-  left: `calc(50% + ${x - W / 2}px)`,
+const place = (x: number, y: number, w: number, h: number, fit = false): React.CSSProperties => ({
+  left: fit ? `min(calc(50% + ${x - W / 2}px), calc(100% - ${w + 24}px))` : `calc(50% + ${x - W / 2}px)`,
   top: `calc(50% + ${y - MIDDLE}px)`,
   width: w,
   height: h,
@@ -64,19 +70,39 @@ export function Hero() {
     <section
       id="top"
       className="relative overflow-hidden bg-surface px-4 pb-28 pt-24 font-dm wide:h-[max(733px,calc(100svh-68px))] wide:p-0"
-      style={{ "--text-top": `calc(50% + ${TEXT_TOP - MIDDLE}px)` } as React.CSSProperties}
+      style={
+        {
+          "--text-top": `calc(50% + ${TEXT_TOP - MIDDLE}px)`,
+          // the hero's colour eases into the work section's (white in light
+          // mode; both are #101011 in dark), so there's no seam between them
+          backgroundImage: "linear-gradient(to bottom, var(--surface) calc(100% - 220px), var(--work))",
+        } as React.CSSProperties
+      }
     >
       {/* Grid across the whole hero, as on onlines.com.ar: dotted lines, about
           60px cells, and cells that light up under the mouse (hero-motion.tsx). */}
       <div aria-hidden="true" data-hp-grid className="hp-grid pointer-events-none absolute inset-0" />
 
       {/* Panels and app tiles, behind the text */}
-      {(["light", "dark"] as const).map((theme) => (
-        <div key={theme} aria-hidden="true" className={`pointer-events-none absolute inset-0 hidden wide:block show-${theme}`}>
-          {PIECES.filter((p) => p.kind !== "tag").map((p) => (
-            <div key={p.file} className="absolute" style={place(p.x, p.y, p.w, p.h)} data-hp-float={p.parallax}>
-              <div className="hp-in relative size-full" data-kind={p.kind}>
-                <Image src={`/hero/${p.file}-${theme}.webp`} alt="" fill unoptimized priority />
+      {(["light", "dark"] as const).flatMap((theme) => [false, true].map((phone) => (
+        // Two layers per theme. The first fades out over the hero's last 220px
+        // like the grid (7 Dec, her ask: no visible seam; the notes and code
+        // windows were sliced by the hero's edge as they drifted down). The
+        // phone sits in its own layer so it is never faded or cut.
+        <div
+          key={`${theme}-${phone}`}
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 hidden wide:block show-${theme}`}
+          style={phone ? undefined : { maskImage: "linear-gradient(to bottom, #000 calc(100% - 220px), transparent)", WebkitMaskImage: "linear-gradient(to bottom, #000 calc(100% - 220px), transparent)" }}
+        >
+          {PIECES.filter((p) => p.kind !== "tag" && (p.file === "move-naija") === phone).map((p) => (
+            <div key={p.file} className="absolute" style={place(p.x, p.y, p.w, p.h, p.fit)} data-hp-float={p.parallax} data-hp-still={phone ? "" : undefined}>
+              <div className="hp-in relative size-full" data-kind={p.kind} data-delay={phone ? 540 : undefined}>
+                {p.file === "move-naija" ? (
+                  <div className="absolute inset-0 rotate-[4deg]"><HeroPhone /></div>
+                ) : (
+                  <Image src={`/hero/${p.file}-${theme}.webp`} alt="" fill unoptimized priority />
+                )}
                 {p.file === "code-window" && (
                   <div className="absolute left-[-1px] top-[29px] origin-top-left -rotate-7">
                     <pre
@@ -91,7 +117,7 @@ export function Hero() {
             </div>
           ))}
         </div>
-      ))}
+      )))}
 
       {/* Her chat bubble (639:1175), where her first "Bridget Monday" hero had it:
           top right, beside the Figma tile. 281 x 54, corners 20/20/20/1 (the

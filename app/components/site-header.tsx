@@ -26,7 +26,7 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
 
   return (
     <>
-      <header className="border-b border-header-rule bg-surface-header font-dm">
+      <header className="sticky top-0 z-40 border-b border-header-rule bg-surface-header font-dm">
         <div className="flex h-[68px] items-center justify-between gap-2.5 px-4 lg:px-16">
           {/* "Bree" and the full stop at 40px, the heart at 12px, all on a
               32px line: her logo component. */}
@@ -82,7 +82,7 @@ function ScreenDock() {
 const lagosTime = () =>
   new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Lagos", hour: "numeric", minute: "2-digit" }).format(new Date());
 
-function LagosClock() {
+export function LagosClock() {
   const [time, setTime] = useState(lagosTime);
   useEffect(() => {
     const tick = () => setTime(lagosTime());
@@ -92,7 +92,7 @@ function LagosClock() {
   }, []);
 
   return (
-    <p className="flex items-center gap-2 pl-px text-base leading-[22px] tracking-[-1px] text-subtle">
+    <p className="flex shrink-0 items-center gap-2 whitespace-nowrap pl-px text-base leading-[22px] tracking-[-1px] text-subtle">
       <Image src="/flag-ng.png" alt="" width={16} height={16} className="size-4" />
       <span className="sr-only">Bridget&apos;s time in Nigeria: </span>
       <time suppressHydrationWarning>{time}</time>

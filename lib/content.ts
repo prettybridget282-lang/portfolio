@@ -16,6 +16,10 @@ export const site = {
   socials: [
     { label: "X", href: "https://x.com/uxui_Briii" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/bridget-monday/" },
+    { label: "Behance", href: "https://www.behance.net/bridgetmonday282" },
+    { label: "Medium", href: "https://medium.com/@bridgetdesigns" },
+    // Her number 0810 797 4282 in international form, for wa.me.
+    { label: "WhatsApp", href: "https://wa.me/2348107974282" },
   ],
 }
 
@@ -1293,8 +1297,39 @@ export const articles: Article[] = [
 export type Testimonial = {
   quote: string
   name: string
+  /** What shows under the name. Their X handle until she gives their roles. */
   title: string
+  photo: string
+  href: string
 }
 
-// Leave empty until you have real ones — the section hides itself.
-export const testimonials: Testimonial[] = []
+// "What people say" (9 Dec): three colleagues, comments exactly as written,
+// in the order she gave them. Photos are their X profile pictures.
+export const testimonials: Testimonial[] = [
+  {
+    quote:
+      "The most hardworking and reliable person I know. Easy to work with, diligent in her work, and has a great team spirit",
+    name: "Tracy",
+    title: "@AkhTracy",
+    photo: "/people/tracy.webp",
+    href: "https://x.com/AkhTracy",
+  },
+  {
+    quote:
+      "Working with her has been such a lovely experience. Beyond her talent and eye for detail, she's genuinely passionate about what she does. I've enjoyed every collaboration and would happily work with her again.",
+    name: "Miracle",
+    title: "@miracleui_",
+    photo: "/people/miracle.webp",
+    href: "https://x.com/miracleui_",
+  },
+  {
+    // From her Slack award post. "@Bridget Monday" written as plain text, and
+    // "especially in today's game 😂" left out (an in-joke from that day).
+    quote:
+      "I would like to give my award to Bridget Monday for her dedication and hard work as a team lead. She consistently goes above and beyond to ensure things run smoothly and support everyone on the team… Thank you for all you do!",
+    name: "Zulaihat Abdullahi",
+    title: "@ZulaihatDesigns",
+    photo: "/people/zulaihat.webp",
+    href: "https://x.com/ZulaihatDesigns",
+  },
+]

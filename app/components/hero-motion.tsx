@@ -265,7 +265,8 @@ export function HeroMotion() {
       });
 
       // 3. Floating + parallax for panels and tiles.
-      const items = floats.map((el, k) => ({
+      // data-hp-still pieces (the Move Naija phone, 7 Dec) enter but never float or drift.
+      const items = floats.filter((el) => !("hpStill" in el.dataset)).map((el, k) => ({
         el,
         parallax: Number(el.dataset.hpFloat) || 0,
         phase: (k * 1.7) % (Math.PI * 2),
