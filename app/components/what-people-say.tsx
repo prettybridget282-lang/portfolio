@@ -90,8 +90,8 @@ export function WhatPeopleSay({ people }: { people: Testimonial[] }) {
   const current = next ?? index;
 
   return (
-    <section ref={root} id="people" className="scroll-mt-4 pb-[120px]">
-      <h2 className="text-[30px] font-medium leading-9 tracking-[-0.9px] text-fg">What people say</h2>
+    <section ref={root} id="people" className="scroll-mt-4 pb-14">
+      <h2 className="text-2xl font-semibold leading-6 tracking-[-1.2px] text-fg">What people say</h2>
 
       <div
         className="mt-6 grid min-h-[620px] place-items-center overflow-hidden rounded-[22px] bg-pool px-4 py-14 sm:min-h-[560px]"

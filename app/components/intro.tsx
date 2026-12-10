@@ -121,12 +121,12 @@ export function Intro() {
 
       {/* Top right: Sound switch (her component 575:378, state=on / state=off):
           "Sound On:" / "Sound Off:", 6px before the icon. Her frames put it
-          64px from the top and 38px from the right. */}
+          64px from the top and 38px from the right; she asked for 64px on both sides (10 Dec), matching the left. */}
       <button
         type="button"
         onClick={toggleSound}
         aria-pressed={soundOn}
-        className="absolute right-4 top-4 flex cursor-pointer items-center gap-1.5 text-base leading-[22px] tracking-[-1px] text-intro-control sm:right-[38px] sm:top-16"
+        className="absolute right-4 top-4 flex cursor-pointer items-center gap-1.5 text-base leading-[22px] tracking-[-1px] text-intro-control sm:right-16 sm:top-16"
       >
         {soundOn ? "Sound On:" : "Sound Off:"}
         {soundOn ? (

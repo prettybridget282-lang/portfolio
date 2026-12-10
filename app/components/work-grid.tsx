@@ -85,9 +85,9 @@ function CardBody({ card }: { card: WorkCard }) {
 export function WorkGrid() {
   return (
     <section id="work" className="scroll-mt-4 bg-work font-dm">
-      <div className="px-4 pb-9 pt-16 lg:px-16">
+      <div className="px-4 pt-16 lg:px-16">
         <p className="text-base leading-[22px] tracking-[-1px] text-work-label">Selected work</p>
-        <h2 className="mt-1.5 text-2xl font-semibold leading-6 tracking-[-2px] text-fg">
+        <h2 className="mt-1.5 text-2xl font-semibold leading-6 tracking-[-1.2px] text-fg">
           A few things I’ve poured my heart into
         </h2>
 

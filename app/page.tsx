@@ -46,8 +46,8 @@ export default function Home() {
           between her neutral hairlines. Same 64px page sides. 9 Dec: out of
           the blue card again, at her ask.
         */}
-        <section id="process" className="scroll-mt-4 pb-[120px] pt-16">
-          <h2 className="text-[30px] font-medium leading-9 tracking-[-0.9px] text-fg">
+        <section id="process" className="scroll-mt-4 pb-[42px] pt-16">
+          <h2 className="text-2xl font-semibold leading-6 tracking-[-1.2px] text-fg">
             My Process
           </h2>
 
@@ -83,8 +83,8 @@ export default function Home() {
           Process; each tool a pill (logo 20px + name 16 Medium) with her
           neutral hairline border, wrapping on small screens.
         */}
-        <section id="tools" className="scroll-mt-4 pb-[120px]">
-          <h2 className="text-[30px] font-medium leading-9 tracking-[-0.9px] text-fg">
+        <section id="tools" className="scroll-mt-4 pb-16">
+          <h2 className="text-2xl font-semibold leading-6 tracking-[-1.2px] text-fg">
             Tools I reach for
           </h2>
           <ul className="mt-6 flex flex-wrap gap-3">
