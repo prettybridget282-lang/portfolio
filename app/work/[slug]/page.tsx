@@ -4,10 +4,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CaseStudyToc } from "@/app/components/case-study-toc";
 import { ToolLogo } from "@/app/components/tool-logo";
+import { CaseStudyV2 } from "@/app/components/cs/case-study-v2";
+import { getV2, v2Studies } from "@/lib/case-studies";
 import { caseStudies, site, type CaseStudyBlock } from "@/lib/content";
 
+// The old projects in content.ts, plus Figma-built studies that have no old page (WhatsApp).
 export function generateStaticParams() {
-  return caseStudies.map((c) => ({ slug: c.slug }));
+  const slugs = new Set([...caseStudies.map((c) => c.slug), ...Object.keys(v2Studies)]);
+  return [...slugs].map((slug) => ({ slug }));
 }
 
 // Only the projects in content.ts have pages; anything else is a 404.
@@ -20,8 +24,12 @@ function find(slug: string) {
 export async function generateMetadata({
   params,
 }: PageProps<"/work/[slug]">): Promise<Metadata> {
-  const study = find((await params).slug);
-  if (!study) return {};
+  const slug = (await params).slug;
+  const study = find(slug);
+  if (!study) {
+    const v2 = v2Studies[slug];
+    return v2 ? { title: `${v2.title.replace("/ ", ": ")} — ${site.name}` } : {};
+  }
   return {
     title: `${study.title} — ${site.name}`,
     description: study.oneLiner,
@@ -220,6 +228,25 @@ export default async function CaseStudyPage({
   params,
 }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
+  // Her new case-study frames (Figma, 8 Dec) replace the old template one project at a time.
+  const m = getV2(slug);
+  if (m) {
+    // Arrows step through the work grid's case studies in order (Tapah, Move Naija, Medi-Guard).
+    const order = ["tapah", "move-naija", "doctor-appointment"];
+    const i = order.indexOf(slug);
+    return (
+      <CaseStudyV2
+        title={m.title}
+        header={m.header ?? "arrows"}
+        bottom={m.bottom}
+        spec={m.spec}
+        nav={m.nav.map(({ id, label }) => ({ id, label }))}
+        ctx={{ assets: m.assets, video: m.video, links: m.links, custom: m.custom, sections: Object.fromEntries(m.nav.map((s) => [s.node, s.id])) }}
+        prev={i > 0 ? `/work/${order[i - 1]}` : "/#work"}
+        next={i < order.length - 1 ? `/work/${order[i + 1]}` : "/#work"}
+      />
+    );
+  }
   const study = find(slug);
   if (!study) notFound();
 

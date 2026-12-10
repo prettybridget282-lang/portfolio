@@ -16,21 +16,106 @@ export const site = {
   socials: [
     { label: "X", href: "https://x.com/uxui_Briii" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/bridget-monday/" },
+    { label: "Behance", href: "https://www.behance.net/bridgetmonday282" },
+    { label: "Medium", href: "https://medium.com/@bridgetdesigns" },
+    // Her number 0810 797 4282 in international form, for wa.me.
+    { label: "WhatsApp", href: "https://wa.me/2348107974282" },
   ],
 }
 
 // Header nav. Hash links scroll within the home page; "/about" is its own
 // route, so it's matched by pathname instead.
+// Her nav component ("nav items", Approved screens 585:1189): Work, Me,
+// Contact. The logo takes you home. Hash links scroll within the home page;
+// "/about" is its own route, so it's matched by pathname instead.
 export const nav = [
-  { label: "Home", href: "#top" },
-  { label: "Me", href: "/about" },
   { label: "Work", href: "#work" },
-  {
-    label: "Resume",
-    href: "https://drive.google.com/file/d/1u2-UciLIhvDlSoKpRsmBM2ByPp_9OsHS/view?usp=drive_link",
-  },
+  { label: "Me", href: "/about" },
   { label: "Contact", href: "#contact" },
 ]
+
+// Hero (Figma: Design page, "Hero / light — clarity" 691:2740 and
+// "Hero / dark — clarity" 691:3697, 2 Dec). Her name, with a role line above
+// and one sentence below. The tool tiles, wireframes, phone and cursor tags
+// around it are artwork exported from those frames (public/hero).
+export const heroEyebrow = "Product designer · AI-assisted builder"
+export const heroName = "Bridget Monday"
+export const heroStatement = "I turn complex ideas into clear interfaces and build what I design."
+
+// "Some of my work" (Figma: the "my work" frame 587:1495 inside 585:1309).
+// In her order. Each project's slides are exported from her Figma at 2x into
+// public/work. `kind` drives the filter pills (Mobile apps / Web app).
+// `buttonAlign` is where her "Read more" sits under the description.
+export type Showcase = {
+  slug: string
+  title: string
+  tag: string
+  kind: "mobile" | "web"
+  description?: string
+  buttonAlign: "start" | "end"
+  slides: { src: string; alt: string }[]
+}
+
+export const showcase: Showcase[] = [
+  {
+    slug: "move-naija",
+    title: "Move Naija",
+    tag: "Public Ride Hailing app",
+    kind: "mobile",
+    description:
+      "A shared-ride app for Nigerians that connects riders to danfos, minibuses, and taxis. Riders can see available seats and name their price.",
+    buttonAlign: "end",
+    slides: [
+      { src: "/work/move-naija-1.webp", alt: "Three Move Naija promo cards: Find a ride near you; Name your fare, pick your driver; Share the ride, split the fare." },
+      { src: "/work/move-naija-2.webp", alt: "A hand holding a phone showing the Move Naija splash screen." },
+      { src: "/work/move-naija-3.webp", alt: "A hand holding a phone showing the Move Naija walkthrough: Share rides. Split fares." },
+      { src: "/work/move-naija-4.webp", alt: "A hand holding a phone showing the Move Naija home screen and map." },
+      { src: "/work/move-naija-5.webp", alt: "Two hands holding a phone showing driver offers in Move Naija." },
+    ],
+  },
+  {
+    slug: "brees-footwear",
+    title: "Bree’s Footwear",
+    tag: "Shopify website",
+    kind: "web",
+    description:
+      "An online shoe store for Lagos that sells only flats. Shoppers can shop by style, choose a colour and size, and order through Shopify checkout.",
+    buttonAlign: "end",
+    slides: [
+      { src: "/work/brees-footwear-1.webp", alt: "The Bree's Footwear product page for the Ada Cross Slide, on a laptop." },
+    ],
+  },
+  {
+    slug: "tapah",
+    title: "Tapah",
+    tag: "Manifestation app",
+    kind: "web",
+    description:
+      "Tapah is a manifestation app where you write what you're calling into your life, in words, voice notes, photos and stickers, and keep it safe in your account.",
+    buttonAlign: "start",
+    slides: [
+      { src: "/work/tapah-1.webp", alt: "The Tapah logo over a night sky." },
+      { src: "/work/tapah-2.webp", alt: "Tapah on a desktop monitor: What are you calling into your life?" },
+      { src: "/work/tapah-3.webp", alt: "Tapah open on a laptop resting on a purple chair." },
+      { src: "/work/tapah-4.webp", alt: "Tapah open on a phone." },
+      { src: "/work/tapah-5.webp", alt: "Tapah's writing screen on a monitor, in dark mode." },
+    ],
+  },
+  {
+    slug: "doctor-appointment",
+    title: "Medi-Guard",
+    // As in her Figma (587:1776). Likely meant to be a healthcare label.
+    tag: "Manifestation app",
+    kind: "mobile",
+    buttonAlign: "start",
+    slides: [
+      { src: "/work/medi-guard-1.webp", alt: "Medi-Guard promo: Your healthcare simplified, with three phone screens." },
+      { src: "/work/medi-guard-2.webp", alt: "Three Medi-Guard screens: home, a list of doctors, and a chat." },
+      { src: "/work/medi-guard-3.webp", alt: "Three Medi-Guard screens: account security, the AI assistant, and a payment confirmation." },
+    ],
+  },
+]
+
 
 // Named fields rather than an indexed array — the sections on /about read
 // from these directly, so reordering copy can't silently move a paragraph
@@ -1212,8 +1297,39 @@ export const articles: Article[] = [
 export type Testimonial = {
   quote: string
   name: string
+  /** What shows under the name. Their X handle until she gives their roles. */
   title: string
+  photo: string
+  href: string
 }
 
-// Leave empty until you have real ones — the section hides itself.
-export const testimonials: Testimonial[] = []
+// "What people say" (9 Dec): three colleagues, comments exactly as written,
+// in the order she gave them. Photos are their X profile pictures.
+export const testimonials: Testimonial[] = [
+  {
+    quote:
+      "The most hardworking and reliable person I know. Easy to work with, diligent in her work, and has a great team spirit",
+    name: "Tracy",
+    title: "@AkhTracy",
+    photo: "/people/tracy.webp",
+    href: "https://x.com/AkhTracy",
+  },
+  {
+    quote:
+      "Working with her has been such a lovely experience. Beyond her talent and eye for detail, she's genuinely passionate about what she does. I've enjoyed every collaboration and would happily work with her again.",
+    name: "Miracle",
+    title: "@miracleui_",
+    photo: "/people/miracle.webp",
+    href: "https://x.com/miracleui_",
+  },
+  {
+    // From her Slack award post. "@Bridget Monday" written as plain text, and
+    // "especially in today's game 😂" left out (an in-joke from that day).
+    quote:
+      "I would like to give my award to Bridget Monday for her dedication and hard work as a team lead. She consistently goes above and beyond to ensure things run smoothly and support everyone on the team… Thank you for all you do!",
+    name: "Zulaihat Abdullahi",
+    title: "@ZulaihatDesigns",
+    photo: "/people/zulaihat.webp",
+    href: "https://x.com/ZulaihatDesigns",
+  },
+]

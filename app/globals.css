@@ -19,6 +19,111 @@
   --ok-tint: #10231d;
 }
 
+/*
+  v2 colours: her Figma colour styles, by name. The header and hero use
+  these; sections not rebuilt yet still use the old dark tokens above.
+*/
+:root,
+[data-theme="light"] {
+  --surface: #fbfbfc; /* white */
+  --surface-header: #fbfbfc; /* white, her 18 Nov update */
+  --fg: #101011; /* neutrals/900 */
+  --fg-muted: #353436; /* neutrals/800 */
+  --track: #353436; /* neutrals/800, her 18 Nov update */
+  --tab-muted: #aaaaae; /* neutrals/300 */
+  --primary: #2849f2; /* Primary/800 */
+  --nav-current: #002afd; /* Primary/900 */
+  --on-primary: #f3f3f5; /* neutrals/100 */
+  /* Opening screen, "intro page light" 581:457 */
+  --intro-bg: #f5f5f5; /* edge average of her light image */
+  --intro-fg: #353436; /* neutrals/800 */
+  --intro-muted: #59595a; /* neutrals/700 */
+  --intro-control: #353436; /* neutrals/800, the Sound switch */
+  --intro-icon: #101011; /* neutrals/900, the sun */
+  /* Home page 585:1309 (20 Nov): header clock, work descriptions, pills */
+  --subtle: #59595a; /* neutrals/700 */
+  --chip: #f3f3f5; /* neutrals/100, filter track and project tags */
+  --pool: #f3f3f5; /* neutrals/100: the footer ball area, after ajanwachuku.work */
+  --chip-fg: #353436; /* neutrals/800 */
+  --cta: #002afd; /* Primary/900, "All" pill and Read more */
+  /* Hero + header + dock, 691:2740 (2 Dec) */
+  --header-rule: #f3f3f5; /* neutrals/100, line under the header */
+  --statement: #59595a; /* neutrals/700, the line under her name */
+  --dock: #ffffff; /* the bottom-left dock panel */
+  --dock-rule: #e0e0e3; /* its 1px edge */
+  --code: #aaaaae; /* neutrals/300, the code in the hero's code window */
+  /* Work section, 696:4849 (3 Dec) */
+  --work: #ffffff; /* her frame's fill */
+  --work-label: #7d7c80; /* neutrals/600, "Selected work" */
+  --process-card: #eef3fe; /* mild blue process card (8 Dec, her ask) */
+  --process-rule: #dae3f8;
+  /* Hero chat bubble, 639:1175 */
+  --chat: rgb(255 255 255 / 0.9);
+  --chat-name: #1d1d1f;
+  --chat-time: #888888;
+  --chat-text: #59595a; /* neutrals/700 */
+  --chat-ring: #f3f3f5; /* neutrals/100, around the green dot */
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #101011; /* neutrals/900 */
+  --surface-header: #101011; /* neutrals/900 */
+  --fg: #f3f3f5; /* neutrals/100 */
+  --fg-muted: #aaaaae; /* neutrals/300 */
+  --track: #353436; /* neutrals/800 */
+  --tab-muted: #aaaaae; /* neutrals/300 */
+  --primary: #2849f2; /* Primary/800 */
+  --nav-current: #2849f2; /* Primary/800 */
+  --on-primary: #f3f3f5; /* neutrals/100 */
+  /* Opening screen, "intro page" 581:450 */
+  --intro-bg: #101011; /* neutrals/900: her picture now sits on flat black (2 Dec) */
+  --intro-fg: #f3f3f5; /* neutrals/100 */
+  --intro-muted: #aaaaae; /* neutrals/300 */
+  --intro-control: #bdbcc0; /* neutrals/200, the Sound switch */
+  --intro-icon: #f3f3f5; /* neutrals/100, the moon */
+  /* Home page has no dark frame yet: these follow her earlier dark frames
+     (neutrals/800 track, neutrals/300 secondary text, Primary/800 accent). */
+  --subtle: #aaaaae; /* neutrals/300 */
+  --chip: #353436; /* neutrals/800 */
+  --pool: #18181a; /* a step above the page (neutrals/900), so the ball area reads as a band */
+  --chip-fg: #aaaaae; /* neutrals/300 */
+  --cta: #2849f2; /* Primary/800 */
+  /* Hero + header + dock, 691:3697 (2 Dec) */
+  --header-rule: #353436; /* neutrals/800 */
+  --statement: #bdbcc0; /* neutrals/200 */
+  --dock: #101011; /* neutrals/900 */
+  --dock-rule: #353436; /* neutrals/800 */
+  --code: #59595a; /* neutrals/700 */
+  /* Work section: no dark frame yet, so the hero's dark background and her
+     lighter grey for the label */
+  --work: #101011; /* neutrals/900 */
+  --work-label: #98989b; /* neutrals/400 */
+  --process-card: #161d30; /* mild blue, dark mode */
+  --process-rule: #27304a;
+  /* Hero chat bubble, as on her dark hero (680:211) */
+  --chat: #353436; /* neutrals/800 */
+  --chat-name: #f3f3f5; /* neutrals/100 */
+  --chat-time: #aaaaae; /* neutrals/300 */
+  --chat-text: #bdbcc0; /* neutrals/200 */
+  --chat-ring: #353436; /* neutrals/800 */
+}
+
+/* The theme switch shows the mode you're in: sun in light, moon in dark. */
+[data-theme="dark"] .icon-sun,
+:root:not([data-theme="dark"]) .icon-moon {
+  display: none;
+}
+
+/* 1180px: wide enough for her hero artwork around the name. */
+@theme {
+  --breakpoint-wide: 73.75rem;
+}
+
 @theme inline {
   --color-paper: var(--paper);
   --color-paper-raised: var(--paper-raised);
@@ -32,6 +137,50 @@
   --font-sans: var(--font-inter);
   --font-hand: var(--font-hand);
   --font-hero: var(--font-hero);
+  --font-dm: var(--font-dm);
+  --font-logo: var(--font-logo);
+  --color-surface: var(--surface);
+  --color-surface-header: var(--surface-header);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-track: var(--track);
+  --color-tab-muted: var(--tab-muted);
+  --color-primary: var(--primary);
+  --color-nav-current: var(--nav-current);
+  --color-on-primary: var(--on-primary);
+  --color-intro-bg: var(--intro-bg);
+  --color-intro-fg: var(--intro-fg);
+  --color-intro-muted: var(--intro-muted);
+  --color-intro-control: var(--intro-control);
+  --color-intro-icon: var(--intro-icon);
+  --color-subtle: var(--subtle);
+  --color-chip: var(--chip);
+  --color-pool: var(--pool);
+  --color-chip-fg: var(--chip-fg);
+  --color-cta: var(--cta);
+  --color-header-rule: var(--header-rule);
+  --color-statement: var(--statement);
+  --color-dock: var(--dock);
+  --color-dock-rule: var(--dock-rule);
+  --color-code: var(--code);
+  --color-work: var(--work);
+  --color-work-label: var(--work-label);
+  --color-process-card: var(--process-card);
+  --color-process-rule: var(--process-rule);
+  --color-chat: var(--chat);
+  --color-chat-name: var(--chat-name);
+  --color-chat-time: var(--chat-time);
+  --color-chat-text: var(--chat-text);
+  --color-chat-ring: var(--chat-ring);
+  --font-code: var(--font-jetbrains);
+}
+
+/* Carousels scroll sideways without showing a scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /*
@@ -178,7 +327,7 @@
   height: 0;
   overflow: hidden;
   visibility: hidden;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* Black behind the page panel: it shows at the panel's rounded bottom corners
@@ -203,3 +352,225 @@ body {
 
 
 
+
+/*
+  Opening screen (components/intro.tsx). Gone once this tab has entered;
+  while it shows, the page behind it does not scroll.
+*/
+html[data-entered] #intro {
+  display: none;
+}
+
+html:not([data-entered]):has(#intro) {
+  overflow: hidden;
+}
+
+/* Her dark picture in dark mode, the light one in light mode (also the hero
+   artwork and the dock's theme icon: .show-light / .show-dark). */
+[data-theme="dark"] .intro-light,
+:root:not([data-theme="dark"]) .intro-dark,
+[data-theme="dark"] .show-light,
+:root:not([data-theme="dark"]) .show-dark {
+  display: none;
+}
+
+.intro-art {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+@media (orientation: portrait) {
+  .intro-art {
+    mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  }
+}
+
+/*
+  Hero entrance (components/hero-motion.tsx). Pieces start hidden and are
+  revealed one by one: the grid fades in, panels fade up, app tiles pop in,
+  tags fade in as they fly in. A tag dips slightly when it "clicks".
+*/
+.hp-in {
+  opacity: 0;
+  transition:
+    opacity 700ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 700ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.hp-in[data-kind="panel"] {
+  transform: translateY(16px);
+}
+.hp-in[data-kind="app"] {
+  transform: scale(0.6);
+}
+.hp-tag {
+  opacity: 0;
+  transition:
+    opacity 400ms ease,
+    transform 220ms ease;
+}
+.hp-in.is-visible,
+.hp-tag.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.hp-tag.is-visible.is-clicking {
+  transform: scale(0.92);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-in,
+  .hp-tag {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/*
+  Hero grid, after onlines.com.ar (their "grilla-celdas"): dotted 1px lines
+  (1px dash, 1px gap) across the whole hero, cells about 60px (45px on
+  smaller screens) stretched so whole cells fill it exactly; hero-motion.tsx
+  writes the exact cell size. Vertical lines on ::before, horizontal on
+  ::after, each a solid line pattern intersected with a dash pattern, plus a
+  closing line on the far edge. Cells under the mouse light up and fade.
+*/
+.hp-grid {
+  --grid-line: color-mix(in srgb, #101011 10%, transparent); /* neutrals/900 at 10% */
+  --grid-lit: #f3f3f5; /* neutrals/100 */
+  --cell-w: 60px;
+  --cell-h: 60px;
+  /* its own layer, so its lines and lit cells stay behind the text */
+  isolation: isolate;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* 7 Dec, her ask: the hero's bottom edge melts into the work section, so the
+     grid fades out over its last 220px instead of stopping in a hard line */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 220px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 220px), transparent);
+}
+[data-theme="dark"] .hp-grid {
+  --grid-line: color-mix(in srgb, #f3f3f5 8%, transparent); /* neutrals/100 at 8% */
+  --grid-lit: color-mix(in srgb, #f3f3f5 5%, transparent);
+}
+.hp-grid.is-visible {
+  opacity: 1;
+}
+.hp-grid::before,
+.hp-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-color: var(--grid-line);
+  pointer-events: none;
+}
+.hp-grid::before {
+  mask-image:
+    repeating-linear-gradient(to bottom, #000 0 1px, transparent 1px 2px),
+    repeating-linear-gradient(to bottom, #000 0 1px, transparent 1px 2px),
+    repeating-linear-gradient(to right, #000 0 1px, transparent 1px var(--cell-w));
+  mask-size: 1px 100%, 100% 100%, 100% 100%;
+  mask-repeat: no-repeat, repeat, repeat;
+  mask-position: 100% 0, 0 0, 0 0;
+  mask-composite: add, intersect, add;
+}
+.hp-grid::after {
+  mask-image:
+    repeating-linear-gradient(to right, #000 0 1px, transparent 1px 2px),
+    repeating-linear-gradient(to right, #000 0 1px, transparent 1px 2px),
+    repeating-linear-gradient(to bottom, #000 0 1px, transparent 1px var(--cell-h));
+  mask-size: 100% 1px, 100% 100%, 100% 100%;
+  mask-repeat: no-repeat, repeat, repeat;
+  mask-position: 0 100%, 0 0, 0 0;
+  mask-composite: add, intersect, add;
+}
+.hp-lit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: var(--cell-w);
+  height: var(--cell-h);
+  background-color: transparent;
+  transition: background-color 600ms ease;
+}
+.hp-lit.is-lit {
+  background-color: var(--grid-lit);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-grid {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* Case-study pages (her frames 453:1253 light / 460:213 dark): each colour in
+   the Figma spec is var(--cs-<hex>); dark values paired from her dark frame. */
+.cs-page { background: var(--cs-bg); color: var(--cs-101011); }
+.cs-head, .cs-side { background: var(--cs-head); }
+.cs-page img { max-width: 100%; }
+:root { --cs-bg: #ffffff; --cs-head: #fbfbfc; --cs-nav-off: #bdbcc0; --cs-101011: #101011; }
+[data-theme="dark"] {
+  --cs-bg: #101011; --cs-head: #101011; --cs-nav-off: #59595a;
+  --cs-101011: #fbfbfc; --cs-59595a: #bdbcc0; --cs-353436: #f3f3f5; --cs-1a1815: #fbfbfc;
+  --cs-edf0ef: #353436; --cs-f3f3f5: #353436; --cs-bdbcc0: #59595a;
+  /* Medi-Guard (511:258 / 513:2): personas and style guide */
+  --csb-ffffff: #353436; --cs-cfd1d1: #59595a; --cs-292b29: #fbfbfc; --cs-54545c: #bdbcc0;
+  --cs-363838: #bdbcc0; --cs-4f5454: #bdbcc0; --cs-6b7370: #98989b;
+  /* Visit button: her dark frame has none, so it inverts like the rest (light button, dark label). */
+  --cs-fbfbfc: #101011;
+}
+[data-theme="dark"] .cs-clock p { color: #98989b; }
+.cs-clock p { color: #8a857d; }
+.cs-clock img { width: 18px; height: 18px; } /* her flag is 18 */
+.cs-side-link + .cs-side-link { margin-top: 2px; }
+@media (max-width: 767px) {
+  /* Phones: her desktop rows wrap, and wide gaps (200 between Role and Year) close up. */
+  .cs-page .cs-h { flex-wrap: wrap; gap: 16px !important; }
+  .cs-page .cs-h > :not(p) { flex-basis: auto !important; }
+  .cs-page .cs-row { flex-direction: column; }
+  .cs-page .cs-row > * { flex: 0 0 auto !important; width: 100% !important; }
+  /* Her fixed heights are desktop sizes; on a phone the text wraps more, so boxes grow with it. */
+  .cs-page { --cs-fixed-h: auto; }
+  /* Screen panels keep their screens side by side, scaled down, instead of stacking. */
+  .cs-page .cs-h.cs-panel { flex-wrap: nowrap; gap: 2% !important; padding: 24px 12px; }
+  .cs-page .cs-h.cs-panel > img { flex: 1 1 0 !important; width: auto !important; min-width: 0; height: auto; border-radius: 10px !important; }
+  /* Layers that overhang their frame in her file (the 1089 icon rows in a 1009 card) stay inside on a phone. */
+  .cs-page main img { max-width: 100% !important; }
+}
+/* Case-study "‹ Back": grey at rest, darkens on hover (in dark mode it brightens, since darker would vanish). */
+.cs-back { color: #908f92; transition: color 160ms ease; }
+.cs-back:hover, .cs-back:focus-visible { color: #101011; }
+[data-theme="dark"] .cs-back:hover, [data-theme="dark"] .cs-back:focus-visible { color: #fbfbfc; }
+
+/* What people say (what-people-say.tsx): each person's pieces arrive one
+   after another, after her "reviews section inspo.mp4". */
+@keyframes wp-pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  60% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes wp-swing {
+  0% { opacity: 0; transform: translateY(28px) rotate(-9deg) scale(0.92); }
+  65% { opacity: 1; transform: translateY(-4px) rotate(-1deg) scale(1.01); }
+  100% { opacity: 1; transform: rotate(-2.5deg); }
+}
+@keyframes wp-rise {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: none; }
+}
+.wp-pop { animation: wp-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.wp-swing { transform: rotate(-2.5deg); animation: wp-swing 640ms cubic-bezier(0.34, 1.4, 0.64, 1) 180ms both; }
+.wp-rise { animation: wp-rise 420ms ease-out 420ms both; }
+.wp-stage { transition: opacity 300ms ease, transform 300ms ease; }
+.wp-stage.wp-leave { opacity: 0; transform: scale(0.96) translateY(-8px); }
+/* All work (/work): the grid fades up when the filter changes. */
+@keyframes aw-in {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: none; }
+}
+.aw-in { animation: aw-in 360ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .wp-pop, .wp-swing, .wp-rise, .aw-in { animation: none; }
+  .wp-stage { transition: none; }
+}
