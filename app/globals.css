@@ -45,6 +45,7 @@
   --chip: #f3f3f5; /* neutrals/100, filter track and project tags */
   --pool: #f3f3f5; /* neutrals/100: the footer ball area, after ajanwachuku.work */
   --chip-fg: #353436; /* neutrals/800 */
+  --nav-icon: #7d7c80; /* neutrals/600, phone nav pill icons (her nav component) */
   --cta: #002afd; /* Primary/900, "All" pill and Read more */
   /* Hero + header + dock, 691:2740 (2 Dec) */
   --header-rule: #f3f3f5; /* neutrals/100, line under the header */
@@ -92,6 +93,7 @@
   --chip: #353436; /* neutrals/800 */
   --pool: #18181a; /* a step above the page (neutrals/900), so the ball area reads as a band */
   --chip-fg: #aaaaae; /* neutrals/300 */
+  --nav-icon: #aaaaae; /* neutrals/300 */
   --cta: #2849f2; /* Primary/800 */
   /* Hero + header + dock, 691:3697 (2 Dec) */
   --header-rule: #353436; /* neutrals/800 */
@@ -157,6 +159,7 @@
   --color-chip: var(--chip);
   --color-pool: var(--pool);
   --color-chip-fg: var(--chip-fg);
+  --color-nav-icon: var(--nav-icon);
   --color-cta: var(--cta);
   --color-header-rule: var(--header-rule);
   --color-statement: var(--statement);

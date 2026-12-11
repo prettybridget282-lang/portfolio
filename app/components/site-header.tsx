@@ -16,7 +16,7 @@ type NavItem = { label: string; href: string };
  * Me / Contact on the right. Her local time and the theme and sound switches
  * have moved out of it, into the dock in the bottom-left corner.
  *
- * Phones keep 16px gutters and swap the nav row for a Menu.
+ * Phones keep 16px gutters and show the nav as icon pills (11 Dec).
  *
  * A case study page hides it: there the only way out is "Back to work".
  */
@@ -36,27 +36,56 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
 
           <SiteNav items={nav} />
 
-          <details className="relative sm:hidden">
-            <summary className="cursor-pointer list-none text-lg leading-[22px] tracking-[-1px] text-fg">Menu</summary>
-            <div className="absolute right-0 z-50 mt-3 flex w-44 flex-col gap-4 rounded-2xl bg-surface-header p-4 shadow-lg ring-1 ring-fg/10">
-              {nav.map((item) => (
-                <a
-                  key={item.href}
-                  // Section links go via the home page, so they also work
-                  // from /about. #contact is the footer, on every page.
-                  href={item.href.startsWith("#") && item.href !== "#contact" ? `/${item.href}` : item.href}
-                  className="text-lg leading-[22px] tracking-[-1px] text-subtle"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-          </details>
+          {/* Phones (11 Dec, her ask, after ajanwachuku.work): the nav stays
+              visible as her 40px icon pills from her phone nav component
+              (Figma 1009:438 / 1009:1405): Work, Me, Contact, 8px apart. */}
+          <nav aria-label="Main" className="flex gap-2 sm:hidden">
+            {nav.map((item) => (
+              <a
+                key={item.href}
+                // Section links go via the home page, so they also work
+                // from /about. #contact is the footer, on every page.
+                href={item.href.startsWith("#") && item.href !== "#contact" ? `/${item.href}` : item.href}
+                aria-label={item.label}
+                className="grid size-10 place-items-center rounded-xl bg-chip text-nav-icon"
+              >
+                <NavIcon label={item.label} />
+              </a>
+            ))}
+          </nav>
         </div>
       </header>
 
       <ScreenDock />
     </>
+  );
+}
+
+/** Her icon pack (Foundations 13:5076): General / Briefcase, Communication /
+ *  Profile, Communication / Email, 24px outline, 2px strokes. */
+function NavIcon({ label }: { label: string }) {
+  const p = { stroke: "currentColor", strokeWidth: 2, strokeLinejoin: "round" as const };
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      {label === "Work" ? (
+        <>
+          <path d="M5 16H19V19C19 20.1046 18.1046 21 17 21H7C5.89543 21 5 20.1046 5 19V16Z" {...p} />
+          <path d="M4 7H20V14C20 15.1046 19.1046 16 18 16H6C4.89543 16 4 15.1046 4 14V7Z" {...p} />
+          <rect x="12" y="12" width="0.01" height="0.01" {...p} strokeWidth={3} />
+          <path d="M15 7V5C15 3.89543 14.1046 3 13 3H11C9.89543 3 9 3.89543 9 5V7H15Z" {...p} />
+        </>
+      ) : label === "Me" ? (
+        <>
+          <path d="M6 20H18C19.1046 20 20 19.1046 20 18C20 15.7909 18.2091 14 16 14H8C5.79086 14 4 15.7909 4 18C4 19.1046 4.89543 20 6 20Z" {...p} />
+          <circle cx="12" cy="7" r="3" stroke="currentColor" strokeWidth={2} />
+        </>
+      ) : (
+        <>
+          <path d="M3 5H21V17C21 18.1046 20.1046 19 19 19H5C3.89543 19 3 18.1046 3 17V5Z" {...p} strokeLinecap="round" />
+          <path d="M3 5L12 14L21 5" {...p} strokeLinecap="round" />
+        </>
+      )}
+    </svg>
   );
 }
 

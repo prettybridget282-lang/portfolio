@@ -58,6 +58,61 @@ const PIECES: { file: string; kind: Kind; x: number; y: number; w: number; h: nu
 // the image's top-left, and the text starts 17.2 / 44.6px into the window.
 export const HERO_CODE = 'const experience = {\n  strategy: "Human-first",\n  design: "Thoughtful",\n  build: "AI-assisted"\n};';
 
+// Phone (below 640px), from "Hero / light — phone (390) v2" 1009:438 and
+// "Hero / dark — phone (390) v2" 1009:1405 on Approved screens (11 Dec, her
+// design round): her name block on top, and the pieces STACKED into one
+// layered pile under it (the layering she liked on ajanwachuku.work's phone
+// site). x, y are each piece's top-left in her 390 x 776 hero (below the 68px
+// header). One size for everything (11 Dec, her ask: shrink them to a phone):
+// windows, phone and tiles at half their desktop size; the cursor tags stay
+// at three quarters so they're still readable. The pile stays above the dock.
+// Left out on phone: the AI-assisted builder and UX researcher tags and the
+// chat bubble. Order = back to front.
+const PW = 390;
+const PHONE: { file: string; x: number; y: number; s: number }[] = [
+  { file: "notes-window", x: 37, y: 420, s: 0.503 },
+  { file: "code-window", x: 222, y: 413, s: 0.503 },
+  { file: "wireframe", x: 24, y: 516, s: 0.501 },
+  { file: "move-naija", x: 156, y: 412, s: 0.498 },
+  { file: "figma", x: 244, y: 404, s: 0.5 },
+  { file: "vscode", x: 84, y: 483, s: 0.528 },
+  { file: "notion", x: 276, y: 540, s: 0.5 },
+  { file: "claude", x: 118, y: 590, s: 0.464 },
+  { file: "tag-ui-designer", x: 22, y: 398, s: 0.763 },
+  { file: "tag-human-first-designer", x: 10, y: 570, s: 0.751 },
+  { file: "tag-design-dev-collaboration", x: 226, y: 500, s: 0.749 },
+  { file: "tag-ai-assisted-designer", x: 214, y: 600, s: 0.772 },
+];
+const placePhone = (x: number, y: number, w: number, h: number): React.CSSProperties => ({
+  left: `calc(50% + ${x - PW / 2}px)`,
+  top: y,
+  width: w,
+  height: h,
+});
+
+// What a panel or tile shows, at its desktop size.
+function PieceBody({ file, theme }: { file: string; theme: "light" | "dark" }) {
+  return (
+    <>
+      {file === "move-naija" ? (
+        <div className="absolute inset-0 rotate-[4deg]"><HeroPhone /></div>
+      ) : (
+        <Image src={`/hero/${file}-${theme}.webp`} alt="" fill unoptimized priority />
+      )}
+      {file === "code-window" && (
+        <div className="absolute left-[-1px] top-[29px] origin-top-left -rotate-7">
+          <pre
+            data-hp-code
+            className="absolute left-[17.2px] top-[44.6px] m-0 font-code text-[9.2px] font-bold leading-[11.04px] tracking-[-0.092px] whitespace-pre text-code"
+          >
+            {HERO_CODE}
+          </pre>
+        </div>
+      )}
+    </>
+  );
+}
+
 const place = (x: number, y: number, w: number, h: number, fit = false): React.CSSProperties => ({
   left: fit ? `min(calc(50% + ${x - W / 2}px), calc(100% - ${w + 24}px))` : `calc(50% + ${x - W / 2}px)`,
   top: `calc(50% + ${y - MIDDLE}px)`,
@@ -69,7 +124,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-surface px-4 pb-28 pt-24 font-dm wide:h-[max(733px,calc(100svh-68px))] wide:p-0"
+      className="relative h-[776px] overflow-hidden bg-surface px-4 pt-16 font-dm sm:h-auto sm:pb-28 sm:pt-24 wide:h-[max(733px,calc(100svh-68px))] wide:p-0"
       style={
         {
           "--text-top": `calc(50% + ${TEXT_TOP - MIDDLE}px)`,
@@ -98,26 +153,31 @@ export function Hero() {
           {PIECES.filter((p) => p.kind !== "tag" && (p.file === "move-naija") === phone).map((p) => (
             <div key={p.file} className="absolute" style={place(p.x, p.y, p.w, p.h, p.fit)} data-hp-float={p.parallax} data-hp-still={phone ? "" : undefined}>
               <div className="hp-in relative size-full" data-kind={p.kind} data-delay={phone ? 540 : undefined}>
-                {p.file === "move-naija" ? (
-                  <div className="absolute inset-0 rotate-[4deg]"><HeroPhone /></div>
-                ) : (
-                  <Image src={`/hero/${p.file}-${theme}.webp`} alt="" fill unoptimized priority />
-                )}
-                {p.file === "code-window" && (
-                  <div className="absolute left-[-1px] top-[29px] origin-top-left -rotate-7">
-                    <pre
-                      data-hp-code
-                      className="absolute left-[17.2px] top-[44.6px] m-0 font-code text-[9.2px] font-bold leading-[11.04px] tracking-[-0.092px] whitespace-pre text-code"
-                    >
-                      {HERO_CODE}
-                    </pre>
-                  </div>
-                )}
+                <PieceBody file={p.file} theme={theme} />
               </div>
             </div>
           ))}
         </div>
       )))}
+
+      {/* Phone: her 390 frames. Each piece is the desktop piece, scaled down. */}
+      {(["light", "dark"] as const).map((theme) => (
+        <div key={`phone-${theme}`} aria-hidden="true" className={`pointer-events-none absolute inset-0 sm:hidden show-${theme}`}>
+          {PHONE.filter((q) => !q.file.startsWith("tag-")).map((q) => {
+            const p = PIECES.find((d) => d.file === q.file)!;
+            const phone = q.file === "move-naija";
+            return (
+              <div key={q.file} className="absolute" style={placePhone(q.x, q.y, p.w * q.s, p.h * q.s)} data-hp-float={p.parallax} data-hp-still={phone ? "" : undefined}>
+                <div className="hp-in relative size-full" data-kind={p.kind} data-delay={phone ? 540 : undefined}>
+                  <div className="relative origin-top-left" style={{ width: p.w, height: p.h, transform: `scale(${q.s})` }}>
+                    <PieceBody file={p.file} theme={theme} />
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ))}
 
       {/* Her chat bubble (639:1175), where her first "Bridget Monday" hero had it:
           top right, beside the Figma tile. 281 x 54, corners 20/20/20/1 (the
@@ -160,7 +220,7 @@ export function Hero() {
 
         <a
           href="#work"
-          className="mt-12 inline-flex items-center gap-2 rounded-xl bg-fg px-6 py-[15px] text-base leading-[22px] tracking-[-1px] text-surface wide:mt-[78px]"
+          className="mt-10 inline-flex items-center gap-2 rounded-xl bg-fg px-6 py-[15px] text-base leading-[22px] tracking-[-1px] text-surface sm:mt-12 wide:mt-[78px]"
         >
           View my work
           {/* Her "Iconex/Filled/Down" */}
@@ -177,6 +237,23 @@ export function Hero() {
             const at = theme === "dark" && p.dark ? p.dark : p;
             return (
               <div key={p.file} className="absolute" style={place(at.x, at.y, p.w, p.h)} data-hp-tag={i}>
+                <div className="hp-tag relative size-full">
+                  <Image src={`/hero/${p.file}-${theme}.webp`} alt="" fill unoptimized priority />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ))}
+
+      {/* Phone tags. They wander less (data-hp-reach), so they stay near their spots. */}
+      {(["light", "dark"] as const).map((theme) => (
+        <div key={`phone-${theme}`} aria-hidden="true" className={`pointer-events-none absolute inset-0 sm:hidden show-${theme}`}>
+          {PHONE.filter((q) => q.file.startsWith("tag-")).map((q) => {
+            const p = PIECES.find((d) => d.file === q.file)!;
+            const i = PIECES.filter((d) => d.kind === "tag").indexOf(p);
+            return (
+              <div key={q.file} className="absolute" style={placePhone(q.x, q.y, p.w * q.s, p.h * q.s)} data-hp-tag={i} data-hp-reach="0.15">
                 <div className="hp-tag relative size-full">
                   <Image src={`/hero/${p.file}-${theme}.webp`} alt="" fill unoptimized priority />
                 </div>

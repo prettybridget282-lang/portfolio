@@ -214,7 +214,9 @@ export function HeroMotion() {
       tags.forEach((wrap) => {
         const i = Number(wrap.dataset.hpTag);
         const inner = wrap.firstElementChild as HTMLElement;
-        const path = PATHS[i % PATHS.length];
+        // phone tags (10 Dec) wander a fraction as far: data-hp-reach
+        const reach = Number(wrap.dataset.hpReach) || 1;
+        const path = PATHS[i % PATHS.length].map(([x, y]) => [x * reach, y * reach] as [number, number]);
         // from the hero's middle out through the tag, well beyond it
         const r = wrap.getBoundingClientRect();
         const h = hero!.getBoundingClientRect();
