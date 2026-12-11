@@ -37,8 +37,8 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
           <SiteNav items={nav} />
 
           {/* Phones (11 Dec, her ask, after ajanwachuku.work): the nav stays
-              visible as her 40px icon pills from her phone nav component
-              (Figma 1009:438 / 1009:1405): Work, Me, Contact, 8px apart. */}
+              visible as her icons (Figma 1014:422): Work, Me, Contact at 22px,
+              no pill behind them (her edit), each in a 40px tap area, 8px apart. */}
           <nav aria-label="Main" className="flex gap-2 sm:hidden">
             {nav.map((item) => (
               <a
@@ -47,7 +47,7 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
                 // from /about. #contact is the footer, on every page.
                 href={item.href.startsWith("#") && item.href !== "#contact" ? `/${item.href}` : item.href}
                 aria-label={item.label}
-                className="grid size-10 place-items-center rounded-xl bg-chip text-nav-icon"
+                className="grid size-10 place-items-center text-nav-icon"
               >
                 <NavIcon label={item.label} />
               </a>
@@ -66,7 +66,7 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
 function NavIcon({ label }: { label: string }) {
   const p = { stroke: "currentColor", strokeWidth: 2, strokeLinejoin: "round" as const };
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       {label === "Work" ? (
         <>
           <path d="M5 16H19V19C19 20.1046 18.1046 21 17 21H7C5.89543 21 5 20.1046 5 19V16Z" {...p} />

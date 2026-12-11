@@ -58,30 +58,29 @@ const PIECES: { file: string; kind: Kind; x: number; y: number; w: number; h: nu
 // the image's top-left, and the text starts 17.2 / 44.6px into the window.
 export const HERO_CODE = 'const experience = {\n  strategy: "Human-first",\n  design: "Thoughtful",\n  build: "AI-assisted"\n};';
 
-// Phone (below 640px), from "Hero / light — phone (390) v2" 1009:438 and
-// "Hero / dark — phone (390) v2" 1009:1405 on Approved screens (11 Dec, her
-// design round): her name block on top, and the pieces STACKED into one
-// layered pile under it (the layering she liked on ajanwachuku.work's phone
-// site). x, y are each piece's top-left in her 390 x 776 hero (below the 68px
-// header). One size for everything (11 Dec, her ask: shrink them to a phone):
-// windows, phone and tiles at half their desktop size; the cursor tags stay
-// at three quarters so they're still readable. The pile stays above the dock.
-// Left out on phone: the AI-assisted builder and UX researcher tags and the
-// chat bubble. Order = back to front.
+// Phone (below 640px), from "Hero / light — phone (390) v3 (tidied from hers)"
+// 1014:422 on Approved screens (11 Dec). SHE rearranged it: the pieces frame
+// her name like the desktop, small, instead of piling up under it; I only
+// pulled the code window clear of the role line and centred it all above the
+// dock. x, y are each piece's top-left in her 390 x 776 hero (below the 68px
+// header); s is its size against the desktop piece (windows, phone and tiles
+// about half, the notes window smaller, cursor tags three quarters so they
+// stay readable). Left out on phone: the AI-assisted builder and UX researcher
+// tags and the chat bubble. Order = back to front.
 const PW = 390;
 const PHONE: { file: string; x: number; y: number; s: number }[] = [
-  { file: "notes-window", x: 37, y: 420, s: 0.503 },
-  { file: "code-window", x: 222, y: 413, s: 0.503 },
-  { file: "wireframe", x: 24, y: 516, s: 0.501 },
-  { file: "move-naija", x: 156, y: 412, s: 0.498 },
-  { file: "figma", x: 244, y: 404, s: 0.5 },
-  { file: "vscode", x: 84, y: 483, s: 0.528 },
-  { file: "notion", x: 276, y: 540, s: 0.5 },
-  { file: "claude", x: 118, y: 590, s: 0.464 },
-  { file: "tag-ui-designer", x: 22, y: 398, s: 0.763 },
-  { file: "tag-human-first-designer", x: 10, y: 570, s: 0.751 },
-  { file: "tag-design-dev-collaboration", x: 226, y: 500, s: 0.749 },
-  { file: "tag-ai-assisted-designer", x: 214, y: 600, s: 0.772 },
+  { file: "code-window", x: 304, y: 115, s: 0.503 },
+  { file: "notes-window", x: 9.6, y: 179, s: 0.392 },
+  { file: "wireframe", x: 24, y: 368, s: 0.501 },
+  { file: "move-naija", x: 289, y: 325, s: 0.498 },
+  { file: "figma", x: 169, y: 66, s: 0.5 },
+  { file: "vscode", x: 32, y: 298.1, s: 0.528 },
+  { file: "notion", x: 312, y: 252, s: 0.5 },
+  { file: "claude", x: 42, y: 81, s: 0.464 },
+  { file: "tag-ui-designer", x: 22, y: 446, s: 0.763 },
+  { file: "tag-design-dev-collaboration", x: 226, y: 524, s: 0.749 },
+  { file: "tag-human-first-designer", x: 10, y: 594, s: 0.751 },
+  { file: "tag-ai-assisted-designer", x: 214, y: 624, s: 0.772 },
 ];
 const placePhone = (x: number, y: number, w: number, h: number): React.CSSProperties => ({
   left: `calc(50% + ${x - PW / 2}px)`,
@@ -124,7 +123,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative h-[776px] overflow-hidden bg-surface px-4 pt-16 font-dm sm:h-auto sm:pb-28 sm:pt-24 wide:h-[max(733px,calc(100svh-68px))] wide:p-0"
+      className="relative h-[776px] overflow-hidden bg-surface px-4 pt-28 font-dm sm:h-auto sm:pb-28 sm:pt-24 wide:h-[max(733px,calc(100svh-68px))] wide:p-0"
       style={
         {
           "--text-top": `calc(50% + ${TEXT_TOP - MIDDLE}px)`,
@@ -208,19 +207,19 @@ export function Hero() {
 
       {/* Her name, the two lines and the button. 16px between the lines, 78px down to the button. */}
       <div className="relative flex flex-col items-center text-center wide:absolute wide:inset-x-0 wide:top-[var(--text-top)]">
-        <p className="text-sm font-semibold leading-5 tracking-[-0.5px] text-subtle sm:text-base sm:leading-[22px] sm:tracking-[-1px]">
+        <p className="text-xs font-medium leading-4 tracking-[-0.5px] text-subtle sm:text-base sm:font-semibold sm:leading-[22px] sm:tracking-[-1px]">
           {heroEyebrow}
         </p>
         <h1 className="mt-4 text-[52px] font-bold leading-[56px] tracking-[-3px] text-fg sm:text-[80px] sm:leading-[84px] sm:tracking-[-5px] wide:text-[112px] wide:leading-[112px] wide:tracking-[-6px]">
           {heroName}
         </h1>
-        <p className="mt-4 max-w-[680px] text-base leading-6 tracking-[-0.5px] text-statement sm:text-xl sm:leading-[22px] sm:tracking-[-1px]">
+        <p className="mt-4 max-w-[270px] text-base sm:max-w-[680px] leading-6 tracking-[-0.5px] text-statement sm:text-xl sm:leading-[22px] sm:tracking-[-1px]">
           {heroStatement}
         </p>
 
         <a
           href="#work"
-          className="mt-10 inline-flex items-center gap-2 rounded-xl bg-fg px-6 py-[15px] text-base leading-[22px] tracking-[-1px] text-surface sm:mt-12 wide:mt-[78px]"
+          className="mt-11 inline-flex items-center gap-2 rounded-xl bg-fg px-6 py-[15px] text-base leading-[22px] tracking-[-1px] text-surface sm:mt-12 wide:mt-[78px]"
         >
           View my work
           {/* Her "Iconex/Filled/Down" */}
